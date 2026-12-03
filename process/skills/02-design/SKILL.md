@@ -30,7 +30,7 @@ Produce an implementable design/change plan that satisfies the spec and manages 
 - Design artifact (and ADR if needed)
 - Contract change list
 - Observability + failure-handling plan
-- Test strategy outline (unit/integration/contract/NFR proofs)
+- Test strategy outline (unit/integration/contract/NFR proofs + case classes: normal/abnormal/edge/error flow/exception)
 
 ## Done when
 

@@ -1,20 +1,40 @@
 id: G3-tests-defined
 stage: tdd-red
-description: Failing automated tests encode acceptance behavior.
+description: Failing automated tests encode acceptance behavior across required case classes.
 checks:
   - id: ac-traceability
     severity: required
     type: artifact
     assert: Each acceptance criterion maps to named tests.
+  - id: case-class-matrix
+    severity: required
+    type: artifact
+    assert: Coverage matrix exists for AC × {normal, abnormal, edge, error flow, exception}, with N/A+reason where a class does not apply.
+  - id: normal-cases
+    severity: required
+    type: artifact
+    assert: Normal/happy-path cases are covered for each in-scope AC.
+  - id: edge-cases
+    severity: required
+    type: artifact
+    assert: Edge/boundary cases are covered for inputs/limits that matter to the AC.
+  - id: error-flow-cases
+    severity: required
+    type: artifact
+    assert: Error-flow/domain rejection cases are covered for critical paths.
+  - id: abnormal-cases
+    severity: required
+    type: artifact
+    assert: Abnormal-but-valid cases are covered when alternate branches exist; otherwise N/A+reason.
+  - id: exception-cases
+    severity: required
+    type: artifact
+    assert: Exception/technical-failure cases are covered when failure handling is in design; otherwise N/A+reason.
   - id: red-evidence
     severity: required
     type: command_evidence
     assert: Test run is red for the expected reason before implementation.
     adapter_key: test.command
-  - id: happy-and-error-paths
-    severity: required
-    type: artifact
-    assert: Happy path and critical error/boundary cases are covered.
   - id: behavior-assertions
     severity: required
     type: review
@@ -31,7 +51,7 @@ checks:
   - id: security-negative-test
     severity: required
     type: artifact
-    assert: For security-sensitive changes, at least one deny/negative test exists; otherwise explicit N/A.
+    assert: For security-sensitive changes, at least one deny/negative error-flow test exists; otherwise explicit N/A.
   - id: nfr-test-sketch
     severity: recommended
     type: artifact

@@ -22,10 +22,10 @@ checks:
     severity: required
     type: artifact
     assert: Data classes touched (including PII/sensitive if any) are identified.
-  - id: edge-cases
+  - id: case-classes
     severity: required
     type: artifact
-    assert: Critical edge/error cases are listed.
+    assert: Critical-path cases are listed by class where relevant (normal, abnormal, edge, error flow, exception).
   - id: impact-hypotheses
     severity: required
     profiles: [maintain, hotfix]

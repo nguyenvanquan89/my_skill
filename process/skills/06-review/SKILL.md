@@ -18,6 +18,7 @@ Independently assess correctness, risk, security, and observability of the chang
 - [ ] required: Logging/tracing/metrics/PII redaction checked for touched flows
 - [ ] required: Error handling, timeouts, retries, and failure modes checked
 - [ ] required: Missing/weak tests for changed paths flagged or confirmed absent
+- [ ] required: Case-class coverage reviewed (normal/abnormal/edge/error flow/exception, with N/A reasons)
 - [ ] required: Docs/changelog/contract updates checked when externally visible behavior changed
 - [ ] recommended: Performance/concurrency/regression risk noted
 - [ ] recommended: Dependency/license/vulnerability review for new or upgraded packages

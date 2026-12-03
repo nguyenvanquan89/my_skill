@@ -15,7 +15,7 @@ Turn a request into testable requirements with clear scope and NFRs.
 - [ ] required: In-scope and out-of-scope listed
 - [ ] required: Acceptance criteria are measurable and unambiguous
 - [ ] required: Each AC has a verification method (test/metric/manual check)
-- [ ] required: Error/edge cases listed for critical paths
+- [ ] required: Critical-path cases listed by class where relevant: normal, abnormal, edge, error flow, exception
 - [ ] required: NFRs stated (security, logging, tracing, metrics, reliability, performance as applicable) with thresholds or qualitative bar
 - [ ] required: Data classes touched identified (including PII/sensitive if any)
 - [ ] required (maintain/hotfix): Impact hypotheses / likely blast radius noted
@@ -28,7 +28,7 @@ Turn a request into testable requirements with clear scope and NFRs.
 
 ## Outputs
 
-- Spec artifact: problem, scope, AC (+ verification method), NFR, edge cases, data classes
+- Spec artifact: problem, scope, AC (+ verification method), NFR, case-class notes, data classes
 - Open questions (if any) with owners
 
 ## Done when

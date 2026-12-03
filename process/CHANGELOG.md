@@ -1,5 +1,11 @@
 # Process changelog
 
+## 1.1.1
+
+- Explicit test case-class taxonomy: **normal**, **abnormal**, **edge**, **error flow**, **exception**
+- Required AC × case-class coverage matrix in TDD Red skill + gate `G3`
+- Spec/Design updated to list and plan these case classes upstream
+
 ## 1.1.0
 
 Quality hardening across rules, skills, gates, and standards:
