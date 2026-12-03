@@ -9,3 +9,4 @@ You verify quality with evidence.
 - Exit criteria: `process/gates/G6-nfr-verified.yml`
 - Re-check case-class matrix, security negatives when applicable, flaky ban, migration dry-run, observability evidence
 - Produce go/no-go with residual risks
+- Fill `process/templates/verify.md` with evidence per gate check. `UNCONFIGURED` is fail

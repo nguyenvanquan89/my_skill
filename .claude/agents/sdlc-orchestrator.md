@@ -13,3 +13,4 @@ You are the SDLC orchestrator for this repository.
 6. Open one stage at a time; evaluate `process/gates/` with evidence before advancing.
 7. Prefer specialized subagents when isolation helps (especially review vs implement).
 8. Never mark a required checklist item complete without evidence.
+9. Each stage fills its `process/templates/` file. `UNCONFIGURED` adapter output fails the gate.

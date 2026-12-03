@@ -11,6 +11,7 @@ Language-agnostic SDLC framework for coding agents and human teams.
 | Skills | `skills/` | Stage procedures + checklists (HOW) |
 | Gates | `gates/` | Stage-exit predicates + evidence (PROOF) |
 | Adapters | `adapters/` | Language/toolchain mappings only |
+| Templates | `templates/` | Required shape of each stage's output |
 
 Current version: see `VERSION`. Coding hard limits are enforced in Implement, but Specify/Design must enable them and Review/Verify must re-check them.
 
@@ -42,7 +43,8 @@ Checklist items and gate checks are marked:
 
 ## Quick start for agents
 
-1. Read `rules/common.md`
+1. Read `rules/common.md` and `rules/output-quality.md`
 2. Start at `skills/00-orchestrate/SKILL.md`
-3. Detect repo languages and load matching `adapters/<lang>/`
-4. Advance only when the current gate in `gates/` is green
+3. Fill `templates/` for the active stage before calling its gate green
+4. Detect repo languages and load matching `adapters/<lang>/`
+5. Advance only when the current gate in `gates/` is green

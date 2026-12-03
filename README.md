@@ -43,3 +43,9 @@ Details: [`GUIDE.md`](./GUIDE.md) · [`install/README.md`](./install/README.md)
 `Standards → Rules → Skills → Gates → Adapters`
 
 See [`process/README.md`](./process/README.md).
+
+Kit self-check (templates, gates, fail-closed adapters, installer):
+
+```bash
+bash scripts/check-kit.sh
+```

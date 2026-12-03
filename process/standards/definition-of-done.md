@@ -17,6 +17,7 @@ A change is done only when all required items below are true for the selected pr
 - [ ] Rollback or disable strategy exists for production-bound changes
 - [ ] Post-release verification owner/window recorded for production-bound changes
 - [ ] Evidence for required checklist items is recorded
+- [ ] Each completed stage has a filled `process/templates/` artifact (required sections present; N/A has a reason)
 
 ## Maintain profile additions
 

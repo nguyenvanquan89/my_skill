@@ -7,11 +7,11 @@ commands:
   lint.command: "ruff check ."
   format.command: "ruff format --check ."
   coverage.command: "pytest --cov"
-  secrets.command: "echo 'Configure secret scan (e.g. gitleaks) in repo CI'"
-  sast.command: "echo 'Configure SAST (e.g. bandit/semgrep) in repo CI'"
-  ci.status: "Check required CI jobs for this repo"
+  secrets.command: "sh -c 'echo UNCONFIGURED: replace secrets.command with a real secret scanner >&2; exit 1'"
+  sast.command: "sh -c 'echo UNCONFIGURED: replace sast.command with a real SAST command >&2; exit 1'"
+  ci.status: "sh -c 'echo UNCONFIGURED: replace ci.status with the repo CI status command >&2; exit 1'"
   smoke.command: "pytest -m smoke"
-  deps.audit.command: "echo 'Configure dependency audit in repo CI'"
+  deps.audit.command: "sh -c 'echo UNCONFIGURED: replace deps.audit.command with a real dependency audit >&2; exit 1'"
 notes:
   - If Poetry/uv is detected, prefer their run wrappers.
   - Use existing tox/nox targets when the repo already defines them.

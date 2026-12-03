@@ -29,6 +29,8 @@ Ship safely with rollout controls, rollback readiness, monitoring, and post-rele
 - [ ] recommended: Support/runbook note for user-visible behavior changes
 - [ ] recommended: Stakeholders/comms notified for user-visible or high-risk changes
 - [ ] recommended: Known issues / residual risks communicated before rollout
+- [ ] required: Output follows `process/templates/release.md` and `process/rules/output-quality.md`
+- [ ] required: Part B (target smoke, post-release verification result, watch notes) is filled after deploy before the stage is called complete
 
 ### During / after deploy
 
@@ -38,7 +40,7 @@ Ship safely with rollout controls, rollback readiness, monitoring, and post-rele
 
 ## Outputs
 
-- Release record (version, time, evidence, owner)
+- Filled `process/templates/release.md` (Part A before deploy, Part B after deploy)
 - Rollback instructions
 - Watch notes + post-release verification results
 

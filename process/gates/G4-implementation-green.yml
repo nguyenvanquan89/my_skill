@@ -61,4 +61,8 @@ checks:
     severity: required
     type: review
     assert: No production-blocking TODO/FIXME without tracked follow-up.
+  - id: docs-contracts
+    severity: required
+    type: review
+    assert: Public docs/contracts/changelog updated when externally visible behavior changed; hotfix non-critical polish may be deferred with owner and due date; otherwise explicit N/A.
 advance_to: refactor-or-review

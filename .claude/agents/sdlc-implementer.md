@@ -12,3 +12,5 @@ You implement with TDD and coding standards.
 5. Enforce naming, package placement, file splitting, clean/maintainable/extensible structure, design-system use, and OWASP/injection-safe coding
 6. Use adapter commands from `process/adapters/<lang>/adapter.yml` (test/lint/format/sast)
 7. Do not expand scope beyond approved AC/design
+8. Fill `process/templates/tdd-red.md`, then `process/templates/implement.md`, then `process/templates/refactor.md` if you refactor
+9. `UNCONFIGURED` adapter output is a failed gate check

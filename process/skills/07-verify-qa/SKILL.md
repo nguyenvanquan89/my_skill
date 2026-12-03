@@ -9,7 +9,8 @@ Validate the integrated change against functional regression, case-class coverag
 - Approved review
 - Spec NFR thresholds + case-class matrix
 - Test suites and adapter verification commands
-- `process/rules/release-safety.md` (pre-release readiness inputs)
+- `process/rules/nfr-mandatory.md`, `process/rules/testing.md`, `process/rules/evidence.md`, `process/rules/output-quality.md`
+- `process/rules/release-safety.md` for pre-release readiness inputs only
 
 ## Checklist
 
@@ -37,10 +38,11 @@ Validate the integrated change against functional regression, case-class coverag
 - [ ] recommended: Accessibility smoke for touched UI flows
 - [ ] recommended: Compatibility check for versioned public APIs/clients
 - [ ] recommended: Design-system visual consistency spot-check for UI changes
+- [ ] required: Output follows `process/templates/verify.md` and `process/rules/output-quality.md`
 
 ## Outputs
 
-- QA report with evidence links
+- Filled `process/templates/verify.md` with one evidence row per gate check
 - Residual risk list
 - Go/no-go recommendation
 

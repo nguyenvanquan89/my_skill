@@ -13,3 +13,4 @@ Applies to: all languages, all profiles
 8. If acceptance criteria change materially mid-delivery, return to Specify and re-open downstream gates.
 9. Do not leave production-blocking TODOs/FIXMEs without a tracked follow-up (owner + due date).
 10. Public contracts, docs, and changelogs must be updated in the same delivery when externally visible behavior changes.
+11. Stage artifacts follow `process/rules/output-quality.md` and the matching file in `process/templates/`.
