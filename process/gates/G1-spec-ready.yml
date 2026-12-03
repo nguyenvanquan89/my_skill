@@ -1,11 +1,11 @@
 id: G1-spec-ready
 stage: specify
-description: Spec is complete enough to design and test.
+description: Spec is complete enough to design and test with enforceable quality constraints.
 checks:
   - id: ac-measurable
     severity: required
     type: artifact
-    assert: Acceptance criteria are measurable and unambiguous.
+    assert: Acceptance criteria are measurable and unambiguous with stable IDs.
   - id: ac-verification-method
     severity: required
     type: artifact
@@ -14,18 +14,26 @@ checks:
     severity: required
     type: artifact
     assert: In-scope and out-of-scope are listed.
-  - id: nfr-stated
-    severity: required
-    type: artifact
-    assert: Applicable NFRs (security, logging, tracing, metrics, reliability, performance) are stated.
-  - id: data-classes
-    severity: required
-    type: artifact
-    assert: Data classes touched (including PII/sensitive if any) are identified.
   - id: case-classes
     severity: required
     type: artifact
     assert: Critical-path cases are listed by class where relevant (normal, abnormal, edge, error flow, exception).
+  - id: nfr-stated
+    severity: required
+    type: artifact
+    assert: Applicable NFRs (security, logging, tracing, metrics, reliability, performance) are stated.
+  - id: security-expectations
+    severity: required
+    type: artifact
+    assert: Security expectations for touched surfaces are stated (or explicit N/A).
+  - id: data-classes
+    severity: required
+    type: artifact
+    assert: Data classes touched (including PII/sensitive if any) are identified.
+  - id: scale-assumptions
+    severity: required
+    type: artifact
+    assert: Scale assumptions for list/search/batch flows are stated when relevant; otherwise N/A.
   - id: impact-hypotheses
     severity: required
     profiles: [maintain, hotfix]

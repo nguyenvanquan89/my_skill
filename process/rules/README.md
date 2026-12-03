@@ -2,14 +2,23 @@
 
 Short mandatory constraints loaded by the orchestrator and every stage agent.
 
-- `common.md` — always on
-- `nfr-mandatory.md` — always on
-- `evidence.md` — always on (what counts as proof)
-- `testing.md` — always on (TDD / test quality / case classes)
-- `coding-conventions.md` — required for Implement/Refactor (naming, package structure, file split, clean code, design system)
-- `secure-coding.md` — required when handling untrusted input/queries/rendering (OWASP / injection)
-- `change-management.md` — required for maintain/large changes/hotfixes on shared paths
-- `dependencies.md` — required when adding/upgrading dependencies
-- `data-privacy.md` — required when touching sensitive/PII/customer data
+## Always on
 
-Keep rules brief. Put procedures and long checklists in skills. Coding baseline details live in `../standards/coding-standards.md`.
+- `common.md`
+- `nfr-mandatory.md`
+- `evidence.md`
+- `testing.md`
+
+## Stage / trigger rules
+
+- `requirements-quality.md` — Specify
+- `design-quality.md` — Design
+- `coding-conventions.md` — Implement/Refactor
+- `secure-coding.md` — when handling untrusted input/queries/rendering
+- `review-quality.md` — Review
+- `release-safety.md` — Release (and Verify inputs to release)
+- `change-management.md` — maintain/large changes/hotfixes on shared paths
+- `dependencies.md` — adding/upgrading dependencies
+- `data-privacy.md` — sensitive/PII/customer data
+
+Keep rules brief. Put procedures and long checklists in skills. Detailed baselines live under `../standards/`.

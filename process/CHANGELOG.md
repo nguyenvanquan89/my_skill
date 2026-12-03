@@ -1,5 +1,18 @@
 # Process changelog
 
+## 1.2.0
+
+Non-coding stage hardening to match coding quality bar:
+
+- New standards: `requirements-standards`, `design-standards`
+- New rules: `requirements-quality`, `design-quality`, `review-quality`, `release-safety`
+- Specify: AC IDs, security expectations, scale assumptions, UI/design-system inputs
+- Design: package placement, decomposition for complexity/nesting limits, anti-N+1 data-access plan, design-system mapping, secure trust-boundary controls
+- TDD Red: AAA/isolation, security injection/XSS negatives, stronger matrix discipline
+- Review/Verify/Release: design conformance, case-class re-check, flaky ban, backup before risky migration, version/tag, high-risk canary required
+- Orchestrator briefs coding/security constraints from Specify/Design onward
+- DoD updated accordingly
+
 ## 1.1.4
 
 - Hard coding limits: cyclomatic complexity **≤ 12** (must split if higher), control-flow nesting **≤ 2**, **no query-in-loop / N+1**

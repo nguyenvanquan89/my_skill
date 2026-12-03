@@ -1,6 +1,6 @@
 id: G5-review-approved
 stage: review
-description: Independent review approved the change.
+description: Independent review approved correctness, security, tests, and coding hard limits.
 checks:
   - id: independent-reviewer
     severity: required
@@ -10,18 +10,14 @@ checks:
     severity: required
     type: review
     assert: Reviewer confirmed AC coverage in tests and code.
+  - id: design-conformance
+    severity: required
+    type: review
+    assert: Implementation matches approved design or an approved design delta is recorded.
   - id: security-diff-review
     severity: required
     type: review
     assert: Security diff review completed with no open blockers (OWASP-oriented, including SQL/HTML/command injection and XSS as applicable).
-  - id: structure-clean-code-review
-    severity: required
-    type: review
-    assert: Naming, package structure, file splitting, clean/maintainable structure, and design-system use reviewed.
-  - id: complexity-nesting-nplusone-review
-    severity: required
-    type: review
-    assert: Cyclomatic complexity ≤ 12, nesting ≤ 2, and no query-in-loop (N+1) verified for new/changed code.
   - id: observability-diff-review
     severity: required
     type: review
@@ -30,6 +26,18 @@ checks:
     severity: required
     type: review
     assert: Error handling/timeouts/retries/failure modes reviewed.
+  - id: structure-clean-code-review
+    severity: required
+    type: review
+    assert: Naming, package structure, file splitting, clean/maintainable structure, and design-system use reviewed.
+  - id: complexity-nesting-nplusone-review
+    severity: required
+    type: review
+    assert: Cyclomatic complexity ≤ 12, nesting ≤ 2, and no query-in-loop (N+1) verified for new/changed code.
+  - id: case-class-review
+    severity: required
+    type: review
+    assert: Case-class coverage matrix reviewed and adequate.
   - id: docs-contracts-review
     severity: required
     type: review
@@ -37,5 +45,5 @@ checks:
   - id: approval-recorded
     severity: required
     type: artifact
-    assert: Approval decision and findings are recorded.
+    assert: Approval decision, findings, and residual risks are recorded.
 advance_to: verify-qa

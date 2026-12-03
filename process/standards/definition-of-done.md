@@ -4,15 +4,18 @@ A change is done only when all required items below are true for the selected pr
 
 ## Universal required
 
-- [ ] Acceptance criteria are written and testable
+- [ ] Acceptance criteria are written, ID’d, and testable
+- [ ] Case-class coverage (normal/abnormal/edge/error flow/exception) satisfied or N/A’d with reason
 - [ ] Automated tests covering the change exist and pass in CI
 - [ ] Code review approved by an independent reviewer role
+- [ ] Coding hard limits met: complexity ≤ 12, nesting ≤ 2, no query-in-loop
 - [ ] No required gate is red
-- [ ] Security checklist for the diff is completed
+- [ ] Security checklist for the diff is completed (OWASP/injection as applicable)
 - [ ] Logging/tracing/metrics expectations for touched flows are met or explicitly waived
 - [ ] Documentation/contracts/changelog updated when externally visible behavior changed
 - [ ] No unresolved blocker/critical findings remain
 - [ ] Rollback or disable strategy exists for production-bound changes
+- [ ] Post-release verification owner/window recorded for production-bound changes
 - [ ] Evidence for required checklist items is recorded
 
 ## Maintain profile additions

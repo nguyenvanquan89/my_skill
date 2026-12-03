@@ -1,11 +1,11 @@
 id: G3-tests-defined
 stage: tdd-red
-description: Failing automated tests encode acceptance behavior across required case classes.
+description: Failing automated tests encode acceptance behavior across required case classes and security negatives.
 checks:
   - id: ac-traceability
     severity: required
     type: artifact
-    assert: Each acceptance criterion maps to named tests.
+    assert: Each acceptance criterion ID maps to named tests.
   - id: case-class-matrix
     severity: required
     type: artifact
@@ -30,6 +30,10 @@ checks:
     severity: required
     type: artifact
     assert: Exception/technical-failure cases are covered when failure handling is in design; otherwise N/A+reason.
+  - id: aaa-and-isolation
+    severity: required
+    type: review
+    assert: Tests are focused, Arrange-Act-Assert structured, and free of order-dependent shared mutable fixtures.
   - id: red-evidence
     severity: required
     type: command_evidence
@@ -51,7 +55,7 @@ checks:
   - id: security-negative-test
     severity: required
     type: artifact
-    assert: For security-sensitive changes, at least one deny/negative error-flow test exists; otherwise explicit N/A.
+    assert: For security-sensitive changes, deny/validation and injection/XSS negatives exist as applicable; otherwise explicit N/A.
   - id: nfr-test-sketch
     severity: recommended
     type: artifact

@@ -1,11 +1,15 @@
 id: G7-release-ready
 stage: release
-description: Release controls, rollback, and monitoring are ready.
+description: Release controls, rollback, monitoring, and post-release verification are ready.
 checks:
   - id: changelog-ready
     severity: required
     type: artifact
     assert: Release notes/changelog/change summary are prepared.
+  - id: version-tag-ready
+    severity: required
+    type: artifact
+    assert: Version/tag strategy is confirmed.
   - id: env-config-ready
     severity: required
     type: artifact
@@ -18,6 +22,10 @@ checks:
     severity: required
     type: artifact
     assert: Migration forward/rollback plan and apply order are checked when schema/data changes exist; otherwise N/A.
+  - id: pre-migration-backup
+    severity: required
+    type: artifact
+    assert: Backup/snapshot confirmed for destructive/irreversible data risk; otherwise N/A.
   - id: preprod-smoke
     severity: required
     type: command_evidence
@@ -36,7 +44,7 @@ checks:
     type: artifact
     assert: Post-release verification steps and owner are recorded.
   - id: canary-plan
-    severity: recommended
+    severity: required
     type: artifact
-    assert: Canary/staged rollout plan exists for high-risk changes.
+    assert: For high-risk changes, canary/staged rollout plan exists or waiver recorded; otherwise N/A/low-risk.
 advance_to: done

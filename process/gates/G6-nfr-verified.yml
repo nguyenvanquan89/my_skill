@@ -1,12 +1,16 @@
 id: G6-nfr-verified
 stage: verify-qa
-description: Functional regression and mandatory NFRs verified.
+description: Functional regression, case-class coverage, and mandatory NFRs/security verified.
 checks:
   - id: ci-green
     severity: required
     type: command_evidence
     assert: CI required checks are green.
     adapter_key: ci.status
+  - id: case-class-still-green
+    severity: required
+    type: artifact
+    assert: AC case-class matrix remains satisfied (gaps filed as blockers).
   - id: sast-policy
     severity: required
     type: command_evidence
@@ -16,6 +20,10 @@ checks:
     severity: required
     type: artifact
     assert: Dependency vulnerability policy checked when deps changed; otherwise explicit N/A.
+  - id: security-negatives-reverified
+    severity: required
+    type: artifact
+    assert: For security-sensitive changes, authz deny and injection/XSS negatives re-verified; otherwise N/A.
   - id: observability-verification
     severity: required
     type: artifact
@@ -28,6 +36,10 @@ checks:
     severity: required
     type: artifact
     assert: No open blocker/critical defects remain.
+  - id: no-known-flaky
+    severity: required
+    type: artifact
+    assert: No newly introduced known-flaky tests remain unaddressed.
   - id: regression-scope
     severity: required
     profiles: [maintain, hotfix]

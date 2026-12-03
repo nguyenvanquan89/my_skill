@@ -2,35 +2,64 @@
 
 ## Goal
 
-Produce an implementable design/change plan that satisfies the spec and manages risk.
+Produce an implementable design that satisfies the spec and enables coding hard limits, secure coding, and testability.
 
 ## Inputs
 
 - Approved/ready spec artifact
 - Current architecture constraints
+- `process/standards/design-standards.md`
+- `process/rules/design-quality.md`
+- Coding hard limits from `process/standards/coding-standards.md` (§4.1)
+- `process/rules/secure-coding.md`
 
 ## Checklist
 
+### Architecture & placement
+
 - [ ] required: Chosen approach described (components, data flow, contracts)
 - [ ] required: API/event/schema contracts identified for touched boundaries
-- [ ] required: Security considerations mapped to trust boundaries (authn/authz, validation, threat notes for high risk)
+- [ ] required: Package/module/layer placement for new code stated (matches repo structure)
+- [ ] required: Decomposition plan so implementers can keep complexity ≤ 12 and nesting ≤ 2
+- [ ] required: Seams for TDD identified when logic is non-trivial (domain vs adapters)
+
+### Data access & performance
+
+- [ ] required: Data-access plan avoids query-in-loop / N+1 (batch/join/preload/dataloader)
+- [ ] required: Persistence/migration implications stated when storage changes (or N/A)
+- [ ] recommended: Caching/pagination/capacity notes for high-volume paths
+- [ ] recommended: Concurrency/race considerations for shared state
+
+### Security & observability
+
+- [ ] required: Trust-boundary controls mapped (authn/authz, validation, parameterized queries, output encoding/XSS prevention)
 - [ ] required: Observability plan for touched flows (logs, traces, metrics, alert hooks if critical)
 - [ ] required: Failure modes and handling strategy noted (timeouts, retries, idempotency, degradation)
-- [ ] required: Data persistence/migration implications stated when storage changes
+- [ ] required (high risk): Lightweight threat notes recorded
+
+### UI / design system
+
+- [ ] required (UI): Screens/flows mapped to design-system components/tokens (or gap explicitly raised)
+- [ ] recommended (UI): Accessibility approach for touched interactions noted
+
+### Delivery & test strategy
+
+- [ ] required: Test strategy outlines proofs for AC case classes + security-negative paths when security-sensitive
 - [ ] required (maintain): Compatibility and migration strategy stated
 - [ ] required (high risk): Rollout/rollback or feature-flag strategy sketched
 - [ ] recommended: ADR for non-obvious decisions
 - [ ] recommended: Sequence/flow diagram for complex interactions
-- [ ] recommended: Performance/capacity risks and mitigation notes
 - [ ] recommended: New dependency candidates justified (or explicitly none)
-- [ ] recommended: Concurrency/race considerations for shared state
 
 ## Outputs
 
 - Design artifact (and ADR if needed)
 - Contract change list
-- Observability + failure-handling plan
-- Test strategy outline (unit/integration/contract/NFR proofs + case classes: normal/abnormal/edge/error flow/exception)
+- Package/placement + decomposition notes
+- Data-access plan (anti-N+1)
+- Observability + failure-handling + security control plan
+- Test strategy (case classes + security negatives)
+- Rollout/rollback sketch when required
 
 ## Done when
 

@@ -8,8 +8,7 @@ Use the process framework in `process/` for new features and maintenance work.
 - `process/rules/nfr-mandatory.md`
 - `process/rules/evidence.md`
 - `process/rules/testing.md`
-- `process/rules/coding-conventions.md` and `process/standards/coding-standards.md` during Implement/Refactor
-- `process/rules/secure-coding.md` when handling untrusted input, queries, or rendering
+- Stage rules as applicable: `requirements-quality`, `design-quality`, `coding-conventions`, `secure-coding`, `review-quality`, `release-safety`
 - `process/rules/change-management.md` for `maintain`, large changes, or hotfixes on shared/production paths
 - `process/rules/dependencies.md` when adding/upgrading dependencies
 - `process/rules/data-privacy.md` when touching sensitive/PII/customer data
@@ -20,6 +19,7 @@ Use the process framework in `process/` for new features and maintenance work.
 2. Start with `/sdlc-orchestrate` (or skill `sdlc-orchestrate`)
 3. Execute stage skills in order; evaluate the matching gate before advancing
 4. Load `process/adapters/<lang>/adapter.yml` for concrete test/lint/sast/smoke commands
+5. Carry quality constraints end-to-end: case classes, complexity ≤ 12, nesting ≤ 2, no N+1, OWASP/injection, design system
 
 ## Stage map
 
