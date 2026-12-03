@@ -1,5 +1,16 @@
 # Process changelog
 
+## 1.3.0
+
+Output quality for every stage, and fail-closed evidence:
+
+- New rule `output-quality.md` and required stage templates under `process/templates/`
+- Gates now check inputs the skills already required: actors/journey, UI constraints, owned open questions, TDD seams, threat notes, and docs/contracts at G4
+- `secrets` / `sast` / `deps.audit` / `ci.status` adapter commands exit 1 with `UNCONFIGURED` until the repo replaces them. A reminder that exits 0 is not evidence
+- Go format check fails when `gofmt -l` finds files
+- Installer merges `process/` (keeps project-added files) and rejects a missing target before `cd`
+- Cursor and Claude stage skills name the stage rules and the template to fill
+
 ## 1.2.0
 
 Non-coding stage hardening to match coding quality bar:

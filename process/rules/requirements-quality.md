@@ -7,5 +7,5 @@ Applies to: Specify stage (all profiles)
 2. Critical paths must list applicable case classes (normal/abnormal/edge/error flow/exception) or N/A with reason.
 3. Security/privacy expectations for touched inputs/outputs must be stated (or explicit N/A).
 4. Do not encode solution bias as a requirement unless it is a true constraint.
-5. Open questions need owners; unresolved blockers prevent G1 pass.
+5. Open questions need owners; blocking questions are resolved or explicitly deferred before G1 passes.
 6. Maintain/hotfix specs must include blast-radius hypotheses before design starts.

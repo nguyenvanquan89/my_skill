@@ -14,6 +14,10 @@ checks:
     severity: required
     type: artifact
     assert: Decomposition plan enables complexity ≤ 12 and nesting ≤ 2.
+  - id: tdd-seams
+    severity: required
+    type: artifact
+    assert: TDD seams (domain vs adapters) are identified when logic is non-trivial; otherwise N/A with reason.
   - id: anti-nplusone-plan
     severity: required
     type: artifact
@@ -22,6 +26,10 @@ checks:
     severity: required
     type: artifact
     assert: Trust-boundary controls mapped (authn/authz, validation, parameterized queries, output encoding).
+  - id: threat-notes
+    severity: required
+    type: artifact
+    assert: Lightweight threat notes exist for high-risk changes; otherwise explicit N/A/low-risk.
   - id: observability-plan
     severity: required
     type: artifact

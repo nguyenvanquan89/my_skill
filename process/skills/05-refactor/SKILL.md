@@ -25,12 +25,14 @@ Improve structure and clarity without changing externally observable behavior, w
 - [ ] required: Package/file placement still correct after moves/splits
 - [ ] required: Secure-coding posture preserved (no new injection/XSS/raw-query risks)
 - [ ] required: Error-handling and resource-cleanup paths remain correct
+- [ ] required: Output follows `process/templates/refactor.md` and `process/rules/output-quality.md`
 - [ ] recommended: Dead code from the change removed
 - [ ] recommended: Hot-path refactors include before/after measurement note
 - [ ] recommended: Comments kept only where they add non-obvious intent
 
 ## Outputs
 
+- Filled `process/templates/refactor.md`
 - Refactored diff
 - Green test + lint/format evidence after refactor
 

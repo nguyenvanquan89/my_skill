@@ -7,11 +7,11 @@ commands:
   lint.command: "npm run lint"
   format.command: "npm run format --if-present"
   coverage.command: "npm run test -- --coverage"
-  secrets.command: "echo 'Configure secret scan (e.g. gitleaks) in repo CI'"
-  sast.command: "echo 'Configure SAST (e.g. eslint-security/semgrep/codeql) in repo CI'"
-  ci.status: "Check required GitHub/GitLab CI jobs for this repo"
+  secrets.command: "sh -c 'echo UNCONFIGURED: replace secrets.command with a real secret scanner >&2; exit 1'"
+  sast.command: "sh -c 'echo UNCONFIGURED: replace sast.command with a real SAST command >&2; exit 1'"
+  ci.status: "sh -c 'echo UNCONFIGURED: replace ci.status with the repo CI status command >&2; exit 1'"
   smoke.command: "npm run smoke --if-present"
-  deps.audit.command: "echo 'Configure dependency audit in repo CI'"
+  deps.audit.command: "sh -c 'echo UNCONFIGURED: replace deps.audit.command with a real dependency audit >&2; exit 1'"
 notes:
   - Prefer repo scripts over global tools when available.
   - For monorepos, scope commands to the touched package.

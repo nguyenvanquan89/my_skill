@@ -14,6 +14,8 @@ Each adapter directory should provide `adapter.yml` with keys referenced by gate
 - `smoke.command`
 - optional: `coverage.command`, `format.command`, `build.command`, `deps.audit.command`
 
+`secrets.command`, `sast.command`, `deps.audit.command`, and `ci.status` ship as fail-closed placeholders (`UNCONFIGURED`, exit 1). Replace them with the repository's real scanner and CI status command before treating G4/G6 as green. A placeholder that exits 0 is not evidence.
+
 ## Rules
 
 - Do not put stage checklists here

@@ -61,7 +61,7 @@ zip -r sdlc-kit.zip process .cursor .claude AGENTS.md CLAUDE.md install README.m
 3. Commit các file vừa được copy trong repo dự án
 4. Chỉnh `process/adapters/<lang>/adapter.yml` cho khớp lệnh test/lint/CI thật của dự án
 
-Script **ghi đè** file trùng tên trong pack; không xóa rule/skill khác không cùng tên.
+Script **ghi đè** file trùng tên trong pack; không xóa rule/skill khác không cùng tên. `process/` được merge: file kit ghi đè đúng path, file dự án tự thêm (adapter riêng, ghi chú) được giữ. `adapter.yml` trùng tên vẫn bị ghi đè — xem diff trước khi commit.
 
 ### Cách B — Copy tay
 
@@ -144,6 +144,8 @@ Gate chi tiết nằm ở `process/gates/*.yml`.
 8. Thêm/upgrade dependency: theo `process/rules/dependencies.md`
 9. AC đổi giữa chừng: quay lại Specify và mở lại gate downstream
 10. Thay đổi hành vi lộ ra ngoài: cập nhật docs/contracts/changelog trong cùng delivery
+11. Artifact từng stage phải là file đã điền trong `process/templates/` theo `process/rules/output-quality.md`. Không nộp bản copy checklist, không dùng câu mơ hồ ("works", "handle errors", "TBD" không có owner)
+12. Lệnh adapter còn chữ `UNCONFIGURED` (secrets, SAST, audit, CI status) là **fail** cho đến khi thay bằng lệnh thật của repo. `gofmt -l` có file là format chưa đạt
 
 Xem thêm: `process/rules/`, `process/standards/definition-of-done.md` (process version hiện tại trong `process/VERSION`)
 

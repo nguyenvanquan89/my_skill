@@ -8,6 +8,7 @@ Short mandatory constraints loaded by the orchestrator and every stage agent.
 - `nfr-mandatory.md`
 - `evidence.md`
 - `testing.md`
+- `output-quality.md`
 
 ## Stage / trigger rules
 

@@ -8,6 +8,7 @@ Use the process framework in `process/` for new features and maintenance work.
 - `process/rules/nfr-mandatory.md`
 - `process/rules/evidence.md`
 - `process/rules/testing.md`
+- `process/rules/output-quality.md` (`process/templates/` is the stage artifact shape)
 - Stage rules as applicable: `requirements-quality`, `design-quality`, `coding-conventions`, `secure-coding`, `review-quality`, `release-safety`
 - `process/rules/change-management.md` for `maintain`, large changes, or hotfixes on shared/production paths
 - `process/rules/dependencies.md` when adding/upgrading dependencies

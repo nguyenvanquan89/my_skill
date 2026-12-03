@@ -52,9 +52,11 @@ For every in-scope behavior/AC, plan and implement tests across these classes (u
 - [ ] recommended: Tests that would fail if an N+1/query-in-loop design regresses (batch expectation) when scale-sensitive
 - [ ] recommended: NFR-oriented checks sketched (log/trace/metric assertions) where practical
 - [ ] recommended: Fixtures free of unsanitized production PII
+- [ ] required: Output follows `process/templates/tdd-red.md` and `process/rules/output-quality.md`
 
 ## Outputs
 
+- Filled `process/templates/tdd-red.md`, including the red command output
 - Failing test suite for the change
 - Traceability map: AC ID → tests
 - Case-class coverage matrix (AC × case class)

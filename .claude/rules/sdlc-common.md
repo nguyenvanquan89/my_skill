@@ -10,6 +10,7 @@ Follow these process rules on every change:
 - `process/rules/nfr-mandatory.md`
 - `process/rules/evidence.md`
 - `process/rules/testing.md`
+- `process/rules/output-quality.md` (fill `process/templates/` for the active stage)
 - `process/rules/requirements-quality.md` during Specify
 - `process/rules/design-quality.md` during Design
 - `process/rules/coding-conventions.md` during Implement/Refactor (with `process/standards/coding-standards.md`)

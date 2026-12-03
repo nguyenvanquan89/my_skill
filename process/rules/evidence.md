@@ -8,3 +8,4 @@ Applies to: all profiles
 3. “Looks good” / “tested locally” without command, scope, and result is not evidence.
 4. Waivers require owner, reason, risk, and expiry date; expired waivers reopen the gate.
 5. Prefer storing stage artifacts under a consistent place agreed by the team (for example `docs/changes/<id>/` or the issue/PR body).
+6. A command that only reminds you to configure a scanner is not evidence. `secrets.command`, `sast.command`, `deps.audit.command`, and `ci.status` fail closed (`UNCONFIGURED`, exit 1) until the repo replaces them with a real command. Output containing `UNCONFIGURED` fails the gate.

@@ -61,17 +61,19 @@ Write the minimal production code needed to make the failing tests pass without 
 - [ ] required: Timeouts/retries/idempotency match design for remote/async calls
 - [ ] required: Resources are closed/cleaned up on success and failure paths
 - [ ] required: No production-blocking TODO/FIXME without tracked follow-up
+- [ ] required: Output follows `process/templates/implement.md` and `process/rules/output-quality.md`
+- [ ] required: Public contracts/docs/changelog updated when externally visible behavior changes (hotfix may defer non-critical polish only with owner + due date; otherwise N/A)
 
 ### Recommended
 
 - [ ] recommended: Temporary debug code removed
-- [ ] recommended: Public contracts/docs updated in the same change when behavior changes
 - [ ] recommended: Feature flags wired with safe defaults when designed
 - [ ] recommended: New/upgraded dependencies justified and lockfile updated intentionally
 - [ ] recommended: SAST/adapter security scan clean for touched areas
 
 ## Outputs
 
+- Filled `process/templates/implement.md`
 - Implementation diff
 - Green test evidence
 - Lint/format evidence

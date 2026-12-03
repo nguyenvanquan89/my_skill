@@ -50,9 +50,11 @@ Produce an implementable design that satisfies the spec and enables coding hard 
 - [ ] recommended: ADR for non-obvious decisions
 - [ ] recommended: Sequence/flow diagram for complex interactions
 - [ ] recommended: New dependency candidates justified (or explicitly none)
+- [ ] required: Output follows `process/templates/design.md` and `process/rules/output-quality.md`
 
 ## Outputs
 
+- Filled `process/templates/design.md`
 - Design artifact (and ADR if needed)
 - Contract change list
 - Package/placement + decomposition notes

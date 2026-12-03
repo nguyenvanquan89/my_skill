@@ -45,10 +45,11 @@ Independently assess correctness, design conformance, security, test adequacy, a
 - [ ] recommended: Migration/backfill safety reviewed when data changes
 - [ ] recommended: Feature-flag defaults and kill-switch reviewed
 - [ ] recommended: Accessibility of touched UI interactions reviewed
+- [ ] required: Output follows `process/templates/review.md` and `process/rules/output-quality.md`
 
 ## Outputs
 
-- Review decision: approve / request changes
+- Filled `process/templates/review.md` (decision, findings with rule IDs, residual risks)
 - Findings list with severity and cited rule/checklist item when possible
 - Evidence of approval when approved
 - Residual risks

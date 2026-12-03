@@ -21,6 +21,7 @@ Turn a request into testable requirements with clear scope, case classes, NFRs, 
 - [ ] required: Each AC has a stable ID and verification method (test/metric/manual check)
 - [ ] required: Critical-path cases listed by class where relevant: normal, abnormal, edge, error flow, exception
 - [ ] required: Ambiguities captured as open questions with owners (no silent assumptions)
+- [ ] required: Output follows `process/templates/specify.md` and `process/rules/output-quality.md`
 
 ### Quality / NFR / security inputs for downstream stages
 
@@ -39,8 +40,7 @@ Turn a request into testable requirements with clear scope, case classes, NFRs, 
 
 ## Outputs
 
-- Spec artifact: problem, scope, AC IDs + verification methods, NFR, security/privacy notes, case-class notes, data classes, scale assumptions
-- Open questions with owners
+- Filled `process/templates/specify.md` (problem, scope, AC IDs, case classes, NFR, security, data classes, scale, owned questions)
 
 ## Done when
 

@@ -11,11 +11,20 @@ Copies the SDLC kit into another repository.
   --cursor        process + Cursor files
   --claude        process + Claude Code files
   --process-only  only process/
+
+process/ is merged: kit files overwrite the same paths, and files the project
+added (extra adapters, notes) are kept. A same-named adapter.yml is overwritten;
+review that diff. Skill directories that belong to this kit are replaced.
 EOF
 }
 
 if [[ $# -lt 1 ]]; then
   usage
+  exit 1
+fi
+
+if [[ ! -d "$1" ]]; then
+  echo "Target directory not found: $1" >&2
   exit 1
 fi
 
@@ -25,12 +34,18 @@ MODE="${1:---all}"
 
 SRC_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
-if [[ ! -d "$TARGET/.git" && ! -d "$TARGET" ]]; then
-  echo "Target repo not found: $TARGET" >&2
-  exit 1
+if [[ ! -d "$TARGET/.git" ]]; then
+  echo "Warning: $TARGET is not a git repository; files will still be copied." >&2
 fi
 
-copy_tree() {
+merge_tree() {
+  local from="$1"
+  local to="$2"
+  mkdir -p "$to"
+  cp -R "$from"/. "$to"/
+}
+
+replace_tree() {
   local from="$1"
   local to="$2"
   mkdir -p "$(dirname "$to")"
@@ -74,7 +89,7 @@ case "$MODE" in
 esac
 
 if $install_process; then
-  copy_tree "$SRC_ROOT/process" "$TARGET/process"
+  merge_tree "$SRC_ROOT/process" "$TARGET/process"
   echo "Installed process/ → $TARGET/process"
 fi
 
@@ -83,7 +98,7 @@ if $install_cursor; then
   cp "$SRC_ROOT/.cursor/rules/"*.mdc "$TARGET/.cursor/rules/"
   for skill in "$SRC_ROOT"/.cursor/skills/*; do
     name=$(basename "$skill")
-    copy_tree "$skill" "$TARGET/.cursor/skills/$name"
+    replace_tree "$skill" "$TARGET/.cursor/skills/$name"
   done
   copy_file "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"
   echo "Installed Cursor pack → $TARGET/.cursor (+ AGENTS.md)"
@@ -94,7 +109,7 @@ if $install_claude; then
   cp "$SRC_ROOT/.claude/rules/"*.md "$TARGET/.claude/rules/"
   for skill in "$SRC_ROOT"/.claude/skills/*; do
     name=$(basename "$skill")
-    copy_tree "$skill" "$TARGET/.claude/skills/$name"
+    replace_tree "$skill" "$TARGET/.claude/skills/$name"
   done
   cp "$SRC_ROOT/.claude/agents/"*.md "$TARGET/.claude/agents/"
   copy_file "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"

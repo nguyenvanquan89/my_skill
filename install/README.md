@@ -49,7 +49,7 @@ From this repo root:
 
 Or unzip `sdlc-kit.zip`, then run the same installer from the extracted folder.
 
-The script copies files (does not delete existing unrelated rules/skills). Existing same-named files are overwritten.
+The script copies files (does not delete existing unrelated rules/skills). Existing same-named files are overwritten. `process/` is merged, so files the project added under `process/` stay; a same-named `adapter.yml` is overwritten and should be reviewed.
 
 ## Use without copying (this repo)
 

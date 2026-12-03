@@ -2,6 +2,10 @@ id: G1-spec-ready
 stage: specify
 description: Spec is complete enough to design and test with enforceable quality constraints.
 checks:
+  - id: actors-journey
+    severity: required
+    type: artifact
+    assert: Actors and the primary user journey are identified.
   - id: ac-measurable
     severity: required
     type: artifact
@@ -34,6 +38,10 @@ checks:
     severity: required
     type: artifact
     assert: Scale assumptions for list/search/batch flows are stated when relevant; otherwise N/A.
+  - id: ui-constraints
+    severity: required
+    type: artifact
+    assert: When UI is in scope, design-system and accessibility expectations are noted; otherwise N/A.
   - id: impact-hypotheses
     severity: required
     profiles: [maintain, hotfix]
@@ -45,7 +53,7 @@ checks:
     type: artifact
     assert: Backward-compatibility expectation for touched contracts is stated.
   - id: open-questions-owned
-    severity: recommended
+    severity: required
     type: artifact
-    assert: Open questions have owners.
+    assert: Open questions have owners; blocking questions are resolved or explicitly deferred. No silent assumptions.
 advance_to: design

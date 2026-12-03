@@ -15,7 +15,7 @@ Stage-exit predicates. A stage may advance only when all `required` checks for t
 ## Check types
 
 - `artifact` — required document/output exists and satisfies assert
-- `command_evidence` — adapter command/CI evidence is green
+- `command_evidence` — adapter command exits 0 and the output is a real scan or test result. Exit non-zero fails the check. Output containing `UNCONFIGURED` is a fail even if someone later wraps the command.
 - `review` — independent human/agent review sign-off
 
 ## Profiles
