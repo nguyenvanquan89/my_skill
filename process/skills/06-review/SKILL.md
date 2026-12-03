@@ -20,6 +20,7 @@ Independently assess correctness, risk, security, and observability of the chang
 - [ ] required: Missing/weak tests for changed paths flagged or confirmed absent
 - [ ] required: Case-class coverage reviewed (normal/abnormal/edge/error flow/exception, with N/A reasons)
 - [ ] required: Coding standards/conventions reviewed (naming of vars/functions/classes, package structure, file splitting, clean/maintainable/extensible structure, design system, lint)
+- [ ] required: Complexity ≤ 12, nesting ≤ 2, and no query-in-loop (N+1) verified for new/changed code
 - [ ] required: Docs/changelog/contract updates checked when externally visible behavior changed
 - [ ] recommended: Performance/concurrency/regression risk noted
 - [ ] recommended: Dependency/license/vulnerability review for new or upgraded packages

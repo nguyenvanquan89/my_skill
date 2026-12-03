@@ -20,6 +20,8 @@ Improve structure and clarity without changing externally observable behavior, w
 - [ ] required: Diff stays reviewable (no unrelated drive-by rewrites)
 - [ ] required: Lint/format still pass after refactor
 - [ ] required: Complexity/duplication reduced without violating layering conventions
+- [ ] required: New/changed functions stay at cyclomatic complexity **≤ 12**
+- [ ] required: Control-flow nesting stays **≤ 2**; no new query-in-loop (N+1)
 - [ ] required: Package/file placement still correct after moves/splits
 - [ ] required: Secure-coding posture preserved (no new injection/XSS/raw-query risks)
 - [ ] required: Error-handling and resource-cleanup paths remain correct

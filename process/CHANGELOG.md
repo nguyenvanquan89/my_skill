@@ -1,5 +1,10 @@
 # Process changelog
 
+## 1.1.4
+
+- Hard coding limits: cyclomatic complexity **≤ 12** (must split if higher), control-flow nesting **≤ 2**, **no query-in-loop / N+1**
+- Enforced in coding standards, coding-conventions rule, Implement/Refactor checklists, and gate G4
+
 ## 1.1.3
 
 - Expanded coding standards: naming (vars/functions/classes), package structure, file-splitting rules, clean/maintainable/extensible code, design-system compliance

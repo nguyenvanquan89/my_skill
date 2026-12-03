@@ -18,6 +18,10 @@ checks:
     severity: required
     type: review
     assert: Naming, package structure, file splitting, clean/maintainable structure, and design-system use reviewed.
+  - id: complexity-nesting-nplusone-review
+    severity: required
+    type: review
+    assert: Cyclomatic complexity ≤ 12, nesting ≤ 2, and no query-in-loop (N+1) verified for new/changed code.
   - id: observability-diff-review
     severity: required
     type: review

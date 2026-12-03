@@ -30,6 +30,9 @@ Write the minimal production code needed to make the failing tests pass without 
 - [ ] required: Files split when responsibilities diverge or review/testability suffers; no speculative micro-files
 - [ ] required: Clean-code baseline met (SRP-focused units, explicit dependencies, readable control flow)
 - [ ] required: Code remains maintainable (clear names, localized complexity, no dead/debug code)
+- [ ] required: Every new/changed function/method has cyclomatic complexity **≤ 12** (else split/extract)
+- [ ] required: Control-flow nesting (`if`/`for`/`while`/equivalent) **≤ 2** levels
+- [ ] required: No query/remote fetch inside loops (no N+1); use batch/preload/join/dataloader
 - [ ] required: Extension seams follow design (no hard-wired change that forces edits across unrelated call sites when a seam was planned)
 - [ ] required: Lint/format checks pass (`adapter lint/format`) or waived with owner+expiry
 - [ ] required: No magic business values; use named constants/config where meaningful

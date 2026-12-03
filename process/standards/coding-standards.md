@@ -36,12 +36,28 @@ Do **not** split only to create 1-line files or speculative “future” folders
 - Single responsibility at function/class/module level
 - Prefer composition over unnecessary inheritance
 - Explicit dependencies (inject/pass collaborators; avoid hidden globals)
-- Keep cyclomatic complexity reviewable; extract when branches obscure intent
 - Fail fast with clear errors; no silent catches
 - Prefer immutable data where practical; localize mutation
 - Extend via open seams (interfaces/strategies/plugins/feature modules) instead of editing every call site when the design calls for it
 - No speculative generality outside approved AC/design (“just in case” frameworks)
 - Dead code, commented-out blocks, and debug prints do not ship
+
+## 4.1 Complexity, nesting, and query-in-loop hard limits
+
+Default thresholds for this kit (stricter repo limits win if present):
+
+| Rule | Limit | Required action |
+| --- | --- | --- |
+| Cyclomatic complexity per function/method | **≤ 12** | If **> 12**, must split/extract before merge |
+| Nesting depth of `if` / `for` / `while` / `switch` / equivalent | **≤ 2** | Nesting **> 2** is not allowed; use early return, guard clauses, extraction, or polymorphism |
+| Data-store / remote **query inside a loop** (N+1) | **Forbidden** by default | Batch/preload/`IN` query/join/dataloader/cache; loop may process already-fetched data only |
+
+Notes:
+
+- Nesting depth counts control-flow constructs inside one function/method body (not counting the function itself).
+- “Query” includes SQL/NoSQL/ORM fetches, search calls, and remote service calls that fetch per-iteration entities when a batch alternative exists.
+- Waivers require owner, reason, measured impact, and expiry; prefer fixing over waiving.
+- Prefer tooling when available (`complexity` lint rules, ESLint `complexity`/`max-depth`, Sonar, golangci-lint, etc.).
 
 ## 5. Design system & UI consistency
 

@@ -29,6 +29,18 @@ checks:
     severity: required
     type: review
     assert: Code meets clean/maintainable/extensible baseline (SRP-focused units, explicit deps, no dead/debug code, seams per design).
+  - id: complexity-limit
+    severity: required
+    type: review
+    assert: Every new/changed function/method has cyclomatic complexity ≤ 12 (split if higher).
+  - id: nesting-limit
+    severity: required
+    type: review
+    assert: Control-flow nesting of if/for/while/equivalent is ≤ 2 levels.
+  - id: no-query-in-loop
+    severity: required
+    type: review
+    assert: No data-store/remote query inside loops (N+1 forbidden unless waived with owner/reason/expiry).
   - id: design-system
     severity: required
     type: review
