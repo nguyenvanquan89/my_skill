@@ -1,0 +1,15 @@
+id: go
+languages: [go]
+package_managers: [go-modules]
+commands:
+  build.command: "go build ./..."
+  test.command: "go test ./..."
+  lint.command: "golangci-lint run"
+  format.command: "gofmt -l ."
+  coverage.command: "go test ./... -cover"
+  secrets.command: "echo 'Configure secret scan (e.g. gitleaks) in repo CI'"
+  sast.command: "echo 'Configure SAST (e.g. govulncheck/semgrep) in repo CI'"
+  ci.status: "Check required CI jobs for this repo"
+  smoke.command: "go test ./... -run Smoke"
+notes:
+  - Use repo Makefile targets when present (test/lint/vet).

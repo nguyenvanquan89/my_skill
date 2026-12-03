@@ -1,0 +1,32 @@
+id: G6-nfr-verified
+stage: verify-qa
+description: Functional regression and mandatory NFRs verified.
+checks:
+  - id: ci-green
+    severity: required
+    type: command_evidence
+    assert: CI required checks are green.
+    adapter_key: ci.status
+  - id: sast-policy
+    severity: required
+    type: command_evidence
+    assert: SAST/policy scan meets threshold (no required-severity open issues).
+    adapter_key: sast.command
+  - id: observability-verification
+    severity: required
+    type: artifact
+    assert: Evidence exists for touched happy path + one failure path logs/traces.
+  - id: no-blocker-defects
+    severity: required
+    type: artifact
+    assert: No open blocker/critical defects remain.
+  - id: regression-scope
+    severity: required
+    profiles: [maintain, hotfix]
+    type: artifact
+    assert: Identified regression scope was executed.
+  - id: uat-evidence
+    severity: recommended
+    type: artifact
+    assert: UAT/exploratory evidence attached for user-facing changes.
+advance_to: release

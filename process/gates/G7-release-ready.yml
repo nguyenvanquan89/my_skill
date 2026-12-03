@@ -1,0 +1,30 @@
+id: G7-release-ready
+stage: release
+description: Release controls, rollback, and monitoring are ready.
+checks:
+  - id: rollback-plan
+    severity: required
+    type: artifact
+    assert: Rollback or disable strategy is documented.
+  - id: migration-safety
+    severity: required
+    type: artifact
+    assert: Migration forward/rollback plan is checked when schema/data changes exist.
+  - id: preprod-smoke
+    severity: required
+    type: command_evidence
+    assert: Staging/pre-prod smoke passed when environment exists; otherwise explicit waiver.
+    adapter_key: smoke.command
+  - id: monitoring-ready
+    severity: required
+    type: artifact
+    assert: Monitoring/alerts for touched flows are confirmed.
+  - id: release-owner
+    severity: required
+    type: artifact
+    assert: Release owner / watch window is identified.
+  - id: canary-plan
+    severity: recommended
+    type: artifact
+    assert: Canary/staged rollout plan exists for high-risk changes.
+advance_to: done

@@ -1,0 +1,30 @@
+id: G1-spec-ready
+stage: specify
+description: Spec is complete enough to design and test.
+checks:
+  - id: ac-measurable
+    severity: required
+    type: artifact
+    assert: Acceptance criteria are measurable and unambiguous.
+  - id: scope-defined
+    severity: required
+    type: artifact
+    assert: In-scope and out-of-scope are listed.
+  - id: nfr-stated
+    severity: required
+    type: artifact
+    assert: Applicable NFRs (security, logging, tracing, reliability, performance) are stated.
+  - id: edge-cases
+    severity: required
+    type: artifact
+    assert: Critical edge/error cases are listed.
+  - id: impact-hypotheses
+    severity: required
+    profiles: [maintain, hotfix]
+    type: artifact
+    assert: Likely blast radius / impact hypotheses are recorded.
+  - id: open-questions-owned
+    severity: recommended
+    type: artifact
+    assert: Open questions have owners.
+advance_to: design

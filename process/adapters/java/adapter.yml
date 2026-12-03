@@ -1,0 +1,15 @@
+id: java
+languages: [java, kotlin]
+package_managers: [maven, gradle]
+commands:
+  build.command: "./mvnw -q -DskipTests compile || ./gradlew compileJava"
+  test.command: "./mvnw -q test || ./gradlew test"
+  lint.command: "./mvnw -q spotless:check || ./gradlew check"
+  coverage.command: "./mvnw -q test jacoco:report || ./gradlew test jacocoTestReport"
+  secrets.command: "echo 'Configure secret scan (e.g. gitleaks) in repo CI'"
+  sast.command: "echo 'Configure SAST (e.g. SpotBugs/CodeQL/semgrep) in repo CI'"
+  ci.status: "Check required CI jobs for this repo"
+  smoke.command: "./mvnw -q -Dtest=*Smoke* test || ./gradlew smokeTest"
+notes:
+  - Detect Maven vs Gradle from wrapper/build files.
+  - Prefer module-scoped tasks in multi-module builds.

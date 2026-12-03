@@ -1,0 +1,14 @@
+id: csharp
+languages: [csharp, fsharp]
+package_managers: [dotnet]
+commands:
+  build.command: "dotnet build"
+  test.command: "dotnet test"
+  lint.command: "dotnet format --verify-no-changes"
+  coverage.command: "dotnet test --collect:\"XPlat Code Coverage\""
+  secrets.command: "echo 'Configure secret scan (e.g. gitleaks) in repo CI'"
+  sast.command: "echo 'Configure SAST (e.g. security analyzers/CodeQL) in repo CI'"
+  ci.status: "Check required CI jobs for this repo"
+  smoke.command: "dotnet test --filter Category=Smoke"
+notes:
+  - Prefer solution-level commands already used by the repository CI.

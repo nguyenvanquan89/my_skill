@@ -1,0 +1,16 @@
+id: python
+languages: [python]
+package_managers: [pip, poetry, uv, pipenv]
+commands:
+  build.command: "python -m compileall ."
+  test.command: "pytest"
+  lint.command: "ruff check ."
+  format.command: "ruff format --check ."
+  coverage.command: "pytest --cov"
+  secrets.command: "echo 'Configure secret scan (e.g. gitleaks) in repo CI'"
+  sast.command: "echo 'Configure SAST (e.g. bandit/semgrep) in repo CI'"
+  ci.status: "Check required CI jobs for this repo"
+  smoke.command: "pytest -m smoke"
+notes:
+  - If Poetry/uv is detected, prefer their run wrappers.
+  - Use existing tox/nox targets when the repo already defines them.

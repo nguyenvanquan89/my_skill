@@ -1,0 +1,25 @@
+id: G5-review-approved
+stage: review
+description: Independent review approved the change.
+checks:
+  - id: independent-reviewer
+    severity: required
+    type: review
+    assert: Reviewer role is independent from sole implementer.
+  - id: ac-verified
+    severity: required
+    type: review
+    assert: Reviewer confirmed AC coverage in tests and code.
+  - id: security-diff-review
+    severity: required
+    type: review
+    assert: Security diff review completed with no open blockers.
+  - id: observability-diff-review
+    severity: required
+    type: review
+    assert: Logging/tracing/PII handling reviewed for touched flows.
+  - id: approval-recorded
+    severity: required
+    type: artifact
+    assert: Approval decision and findings are recorded.
+advance_to: verify-qa
