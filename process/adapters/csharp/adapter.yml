@@ -10,5 +10,6 @@ commands:
   sast.command: "echo 'Configure SAST (e.g. security analyzers/CodeQL) in repo CI'"
   ci.status: "Check required CI jobs for this repo"
   smoke.command: "dotnet test --filter Category=Smoke"
+  deps.audit.command: "echo 'Configure dependency audit in repo CI'"
 notes:
   - Prefer solution-level commands already used by the repository CI.

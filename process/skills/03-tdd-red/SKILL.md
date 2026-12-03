@@ -17,8 +17,12 @@ Encode acceptance behavior as automated tests that fail for the right reason bef
 - [ ] required: Important boundary/error cases covered
 - [ ] required: Tests fail before implementation (red) with expected failure cause
 - [ ] required: Tests are deterministic (no flaky sleeps/network without control)
-- [ ] recommended: NFR-oriented checks sketched (authz deny, log/trace assertions) where practical
-- [ ] recommended: Fixtures are minimal and readable
+- [ ] required: Assertions check observable behavior, not private implementation details
+- [ ] required (bugfix): Failing reproduction exists before the fix
+- [ ] required (security-sensitive): At least one deny/negative authz or validation test included
+- [ ] recommended: Contract/integration tests for crossed boundaries
+- [ ] recommended: NFR-oriented checks sketched (log/trace/metric assertions) where practical
+- [ ] recommended: Fixtures are minimal, readable, and free of unsanitized production PII
 
 ## Outputs
 

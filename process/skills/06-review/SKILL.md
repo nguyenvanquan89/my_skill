@@ -14,11 +14,17 @@ Independently assess correctness, risk, security, and observability of the chang
 - [ ] required: Reviewer is not the sole implementer for the same change unit
 - [ ] required: AC coverage verified against tests and code
 - [ ] required: Contract/compatibility risks checked
-- [ ] required: Security review of the diff (authn/authz, validation, secrets, injection, unsafe deserialization, etc.)
-- [ ] required: Logging/tracing/PII redaction checked for touched flows
-- [ ] required: Error handling and failure modes checked
-- [ ] recommended: Performance/regression risk noted
-- [ ] recommended: Test quality reviewed (assertions meaningful, not tautological)
+- [ ] required: Security review of the diff (authn/authz, validation, secrets, injection, unsafe deserialization, SSRF/path traversal as applicable)
+- [ ] required: Logging/tracing/metrics/PII redaction checked for touched flows
+- [ ] required: Error handling, timeouts, retries, and failure modes checked
+- [ ] required: Missing/weak tests for changed paths flagged or confirmed absent
+- [ ] required: Docs/changelog/contract updates checked when externally visible behavior changed
+- [ ] recommended: Performance/concurrency/regression risk noted
+- [ ] recommended: Dependency/license/vulnerability review for new or upgraded packages
+- [ ] recommended: Migration/backfill safety reviewed when data changes
+- [ ] recommended: Feature-flag defaults and kill-switch reviewed
+- [ ] recommended: Accessibility of touched UI interactions reviewed
+- [ ] recommended: Test quality reviewed (assertions meaningful, not tautological/flaky)
 
 ## Outputs
 

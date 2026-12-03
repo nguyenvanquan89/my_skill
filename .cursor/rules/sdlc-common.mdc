@@ -5,16 +5,25 @@ alwaysApply: true
 
 # SDLC common rules
 
-Follow `process/rules/common.md` and `process/rules/nfr-mandatory.md`.
+Follow these process rules on every change:
+
+- `process/rules/common.md`
+- `process/rules/nfr-mandatory.md`
+- `process/rules/evidence.md`
+- `process/rules/testing.md`
+- `process/rules/change-management.md` when maintain/hotfix/shared
+- `process/rules/dependencies.md` when adding/upgrading dependencies
+- `process/rules/data-privacy.md` when touching sensitive/PII/customer data
 
 Hard requirements:
 
 1. Do not advance SDLC stages while required gates fail (`process/gates/`).
 2. Do not claim checklist completion without evidence.
 3. Do not commit secrets or production data dumps.
-4. Behavior changes use TDD by default (failing test first).
+4. Behavior changes use TDD by default (failing test first; bug fixes reproduce first).
 5. No bypass of lint/SAST/tests/release controls without recorded waiver (owner, reason, expiry).
-6. Keep scope to approved acceptance criteria.
+6. Keep scope to approved acceptance criteria; material AC changes restart Specify and stale downstream gates.
 7. Toolchain specifics belong in `process/adapters/`, not in process rules/skills.
+8. Update docs/contracts/changelog when externally visible behavior changes.
 
 For delivery work, start with skill `sdlc-orchestrate` and read `process/README.md`.

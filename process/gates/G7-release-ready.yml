@@ -2,6 +2,14 @@ id: G7-release-ready
 stage: release
 description: Release controls, rollback, and monitoring are ready.
 checks:
+  - id: changelog-ready
+    severity: required
+    type: artifact
+    assert: Release notes/changelog/change summary are prepared.
+  - id: env-config-ready
+    severity: required
+    type: artifact
+    assert: Target env config/secrets/feature flags are confirmed with safe defaults.
   - id: rollback-plan
     severity: required
     type: artifact
@@ -9,7 +17,7 @@ checks:
   - id: migration-safety
     severity: required
     type: artifact
-    assert: Migration forward/rollback plan is checked when schema/data changes exist.
+    assert: Migration forward/rollback plan and apply order are checked when schema/data changes exist; otherwise N/A.
   - id: preprod-smoke
     severity: required
     type: command_evidence
@@ -23,6 +31,10 @@ checks:
     severity: required
     type: artifact
     assert: Release owner / watch window is identified.
+  - id: post-release-verification
+    severity: required
+    type: artifact
+    assert: Post-release verification steps and owner are recorded.
   - id: canary-plan
     severity: recommended
     type: artifact

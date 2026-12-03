@@ -132,13 +132,17 @@ Gate chi tiết nằm ở `process/gates/*.yml`.
 ## 5. Quy tắc chất lượng cần nhớ
 
 1. Không chuyển stage khi gate **required** đang đỏ
-2. Không tick checklist khi chưa có evidence (log test, review approve, artifact, CI…)
-3. Mặc định TDD: test đỏ → code xanh → refactor
-4. Không commit secret
-5. NFR bắt buộc khi đụng flow liên quan: security, logging, tracing
+2. Không tick checklist khi chưa có evidence (log test, review approve, artifact, CI…) — xem `process/rules/evidence.md`
+3. Mặc định TDD: test đỏ → code xanh → refactor; bug fix phải reproduce fail trước — xem `process/rules/testing.md`
+4. Không commit secret; không log token/PII thô
+5. NFR bắt buộc khi đụng flow liên quan: security, logging, tracing, metrics, timeout/retry/idempotency
 6. Maintain/hotfix trên module dùng chung: bắt buộc impact analysis
+7. Đụng dữ liệu nhạy cảm: theo `process/rules/data-privacy.md`
+8. Thêm/upgrade dependency: theo `process/rules/dependencies.md`
+9. AC đổi giữa chừng: quay lại Specify và mở lại gate downstream
+10. Thay đổi hành vi lộ ra ngoài: cập nhật docs/contracts/changelog trong cùng delivery
 
-Xem thêm: `process/rules/`, `process/standards/definition-of-done.md`
+Xem thêm: `process/rules/`, `process/standards/definition-of-done.md` (process version hiện tại trong `process/VERSION`)
 
 ## 6. Checklist onboarding member mới
 

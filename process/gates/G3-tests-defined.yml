@@ -15,12 +15,25 @@ checks:
     severity: required
     type: artifact
     assert: Happy path and critical error/boundary cases are covered.
+  - id: behavior-assertions
+    severity: required
+    type: review
+    assert: Assertions check observable behavior, not private implementation details.
   - id: deterministic-tests
     severity: required
     type: review
     assert: Tests are deterministic and environment-stable.
+  - id: bug-reproduction
+    severity: required
+    profiles: [maintain, hotfix]
+    type: artifact
+    assert: For bug fixes, a failing reproduction exists before the fix; otherwise explicit N/A.
+  - id: security-negative-test
+    severity: required
+    type: artifact
+    assert: For security-sensitive changes, at least one deny/negative test exists; otherwise explicit N/A.
   - id: nfr-test-sketch
     severity: recommended
     type: artifact
-    assert: Authz/log/trace checks are sketched where practical.
+    assert: Authz/log/trace/metric checks are sketched where practical.
 advance_to: implement-green

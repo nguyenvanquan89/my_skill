@@ -14,15 +14,21 @@ Turn a request into testable requirements with clear scope and NFRs.
 - [ ] required: Actors and primary user journey identified
 - [ ] required: In-scope and out-of-scope listed
 - [ ] required: Acceptance criteria are measurable and unambiguous
+- [ ] required: Each AC has a verification method (test/metric/manual check)
 - [ ] required: Error/edge cases listed for critical paths
-- [ ] required: NFRs stated (security, logging, tracing, reliability, performance as applicable) with thresholds or qualitative bar
+- [ ] required: NFRs stated (security, logging, tracing, metrics, reliability, performance as applicable) with thresholds or qualitative bar
+- [ ] required: Data classes touched identified (including PII/sensitive if any)
 - [ ] required (maintain/hotfix): Impact hypotheses / likely blast radius noted
+- [ ] required (maintain): Backward-compatibility expectation stated for touched contracts
 - [ ] recommended: Examples/fixtures that clarify expected behavior
 - [ ] recommended: Dependencies and assumptions listed
+- [ ] recommended: Accessibility expectations for UI-facing changes
+- [ ] recommended: Success metric / business outcome for the change
+- [ ] recommended: Spec owner / stakeholder acknowledgment recorded
 
 ## Outputs
 
-- Spec artifact: problem, scope, AC, NFR, edge cases
+- Spec artifact: problem, scope, AC (+ verification method), NFR, edge cases, data classes
 - Open questions (if any) with owners
 
 ## Done when

@@ -4,6 +4,10 @@ Short mandatory constraints loaded by the orchestrator and every stage agent.
 
 - `common.md` — always on
 - `nfr-mandatory.md` — always on
+- `evidence.md` — always on (what counts as proof)
+- `testing.md` — always on (TDD / test quality)
 - `change-management.md` — required for maintain/large changes/hotfixes on shared paths
+- `dependencies.md` — required when adding/upgrading dependencies
+- `data-privacy.md` — required when touching sensitive/PII/customer data
 
 Keep rules brief. Put procedures and long checklists in skills.

@@ -13,19 +13,24 @@ Produce an implementable design/change plan that satisfies the spec and manages 
 
 - [ ] required: Chosen approach described (components, data flow, contracts)
 - [ ] required: API/event/schema contracts identified for touched boundaries
-- [ ] required: Security considerations mapped to trust boundaries
-- [ ] required: Logging/tracing plan for touched flows
-- [ ] required: Failure modes and handling strategy noted
+- [ ] required: Security considerations mapped to trust boundaries (authn/authz, validation, threat notes for high risk)
+- [ ] required: Observability plan for touched flows (logs, traces, metrics, alert hooks if critical)
+- [ ] required: Failure modes and handling strategy noted (timeouts, retries, idempotency, degradation)
+- [ ] required: Data persistence/migration implications stated when storage changes
 - [ ] required (maintain): Compatibility and migration strategy stated
+- [ ] required (high risk): Rollout/rollback or feature-flag strategy sketched
 - [ ] recommended: ADR for non-obvious decisions
 - [ ] recommended: Sequence/flow diagram for complex interactions
-- [ ] recommended: Performance risks and mitigation notes
+- [ ] recommended: Performance/capacity risks and mitigation notes
+- [ ] recommended: New dependency candidates justified (or explicitly none)
+- [ ] recommended: Concurrency/race considerations for shared state
 
 ## Outputs
 
 - Design artifact (and ADR if needed)
 - Contract change list
-- Test strategy outline (what levels of tests will prove AC/NFR)
+- Observability + failure-handling plan
+- Test strategy outline (unit/integration/contract/NFR proofs)
 
 ## Done when
 

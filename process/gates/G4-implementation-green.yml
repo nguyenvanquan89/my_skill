@@ -24,5 +24,13 @@ checks:
   - id: nfr-hooks-present
     severity: required
     type: review
-    assert: Required authz/validation/log/trace hooks from design are present.
+    assert: Required authz/validation/log/trace/metric hooks from design are present.
+  - id: resilience-hooks
+    severity: required
+    type: review
+    assert: Timeouts/retries/idempotency and resource cleanup match design where applicable.
+  - id: no-blocking-todos
+    severity: required
+    type: review
+    assert: No production-blocking TODO/FIXME without tracked follow-up.
 advance_to: refactor-or-review

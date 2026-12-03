@@ -13,16 +13,24 @@ checks:
   - id: observability-plan
     severity: required
     type: artifact
-    assert: Logging/tracing plan exists for touched flows.
+    assert: Logging/tracing/metrics plan exists for touched flows.
   - id: failure-modes
     severity: required
     type: artifact
-    assert: Failure modes and handling strategy are noted.
+    assert: Failure modes and handling strategy (timeouts/retries/idempotency as needed) are noted.
+  - id: data-migration-implications
+    severity: required
+    type: artifact
+    assert: Persistence/migration implications are stated when storage changes; otherwise explicit N/A.
   - id: compatibility-plan
     severity: required
     profiles: [maintain]
     type: artifact
     assert: Compatibility and migration strategy are stated.
+  - id: rollout-rollback-sketch
+    severity: required
+    type: artifact
+    assert: For high-risk changes, rollout/rollback or feature-flag strategy is sketched; otherwise explicit N/A/low-risk.
   - id: test-strategy
     severity: required
     type: artifact

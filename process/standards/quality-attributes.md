@@ -9,12 +9,14 @@ Non-functional requirements that apply across languages and stacks.
 - Never commit secrets; use secret managers / env injection
 - Prefer least privilege for service identities
 - Record threat assumptions for high-risk changes
+- Review new/upgraded dependencies for known high/critical issues
 
 ## Reliability
 
 - Define failure behavior (timeouts, retries, idempotency where needed)
 - Avoid silent error swallowing
 - Provide rollback or feature-flag disable path for risky releases
+- Make concurrent access and duplicate-request behavior explicit
 
 ## Observability
 
@@ -28,6 +30,17 @@ Non-functional requirements that apply across languages and stacks.
 - State expected load and latency budgets for critical paths
 - Avoid unbounded work (N+1, unrestricted fan-out, sync over-fetch)
 - Measure before optimizing; keep evidence for material changes
+
+## Data & privacy
+
+- Classify data touched by the change
+- Minimize collection/retention; redact sensitive fields in telemetry
+- Keep fixtures and exports free of unsanitized production PII
+
+## Usability & accessibility
+
+- Touched UI flows remain operable by keyboard and expose accessible names where the platform expects them
+- User-visible errors are actionable and non-leaky (no internal secrets/stack traces to end users)
 
 ## Maintainability
 

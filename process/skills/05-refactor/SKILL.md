@@ -14,9 +14,12 @@ Improve structure and clarity without changing externally observable behavior.
 - [ ] required: Behavior-preserving intent only (no feature additions)
 - [ ] required: Full relevant test suite remains green after refactor
 - [ ] required: Names/modules clarify domain meaning
+- [ ] required: No unintended public contract/signature changes
+- [ ] required: Diff stays reviewable (no unrelated drive-by rewrites)
 - [ ] recommended: Duplication reduced where it improves maintainability
 - [ ] recommended: Complexity hotspots simplified
 - [ ] recommended: Dead code from the change removed
+- [ ] recommended: Hot-path refactors include before/after measurement note
 
 ## Outputs
 

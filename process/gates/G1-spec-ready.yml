@@ -6,6 +6,10 @@ checks:
     severity: required
     type: artifact
     assert: Acceptance criteria are measurable and unambiguous.
+  - id: ac-verification-method
+    severity: required
+    type: artifact
+    assert: Each AC has a verification method (test/metric/manual check).
   - id: scope-defined
     severity: required
     type: artifact
@@ -13,7 +17,11 @@ checks:
   - id: nfr-stated
     severity: required
     type: artifact
-    assert: Applicable NFRs (security, logging, tracing, reliability, performance) are stated.
+    assert: Applicable NFRs (security, logging, tracing, metrics, reliability, performance) are stated.
+  - id: data-classes
+    severity: required
+    type: artifact
+    assert: Data classes touched (including PII/sensitive if any) are identified.
   - id: edge-cases
     severity: required
     type: artifact
@@ -23,6 +31,11 @@ checks:
     profiles: [maintain, hotfix]
     type: artifact
     assert: Likely blast radius / impact hypotheses are recorded.
+  - id: compatibility-expectation
+    severity: required
+    profiles: [maintain]
+    type: artifact
+    assert: Backward-compatibility expectation for touched contracts is stated.
   - id: open-questions-owned
     severity: recommended
     type: artifact

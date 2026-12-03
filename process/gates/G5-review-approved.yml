@@ -17,7 +17,15 @@ checks:
   - id: observability-diff-review
     severity: required
     type: review
-    assert: Logging/tracing/PII handling reviewed for touched flows.
+    assert: Logging/tracing/metrics/PII handling reviewed for touched flows.
+  - id: failure-handling-review
+    severity: required
+    type: review
+    assert: Error handling/timeouts/retries/failure modes reviewed.
+  - id: docs-contracts-review
+    severity: required
+    type: review
+    assert: Docs/changelog/contracts updated or explicitly N/A for externally visible changes.
   - id: approval-recorded
     severity: required
     type: artifact
