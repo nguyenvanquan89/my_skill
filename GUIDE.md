@@ -134,6 +134,7 @@ Gate chi tiết nằm ở `process/gates/*.yml`.
 1. Không chuyển stage khi gate **required** đang đỏ
 2. Không tick checklist khi chưa có evidence (log test, review approve, artifact, CI…) — xem `process/rules/evidence.md`
 3. Mặc định TDD: test đỏ → code xanh → refactor; bug fix phải reproduce fail trước; mỗi AC cần cover **normal / abnormal / edge / error flow / exception** (N/A phải có lý do) — xem `process/rules/testing.md` và `process/skills/03-tdd-red/SKILL.md`
+3b. Coding phải tuân thủ `process/standards/coding-standards.md` + `process/rules/coding-conventions.md` + style/lint local của repo; lint/format phải xanh trước khi qua gate G4
 4. Không commit secret; không log token/PII thô
 5. NFR bắt buộc khi đụng flow liên quan: security, logging, tracing, metrics, timeout/retry/idempotency
 6. Maintain/hotfix trên module dùng chung: bắt buộc impact analysis

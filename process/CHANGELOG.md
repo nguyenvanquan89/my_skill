@@ -1,5 +1,12 @@
 # Process changelog
 
+## 1.1.2
+
+- Added language-agnostic `standards/coding-standards.md` and `rules/coding-conventions.md`
+- Expanded Implement/Refactor checklists for naming, layering, lint/format, dead/debug code, error-handling conventions
+- Gate `G4` now requires coding-standards review evidence
+- Review skill checks coding conventions explicitly
+
 ## 1.1.1
 
 - Explicit test case-class taxonomy: **normal**, **abnormal**, **edge**, **error flow**, **exception**

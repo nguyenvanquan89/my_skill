@@ -2,12 +2,14 @@
 
 ## Goal
 
-Improve structure and clarity without changing externally observable behavior.
+Improve structure and clarity without changing externally observable behavior, while tightening conformance to coding standards.
 
 ## Inputs
 
 - Green implementation
 - Test suite as safety net
+- `process/standards/coding-standards.md`
+- `process/rules/coding-conventions.md`
 
 ## Checklist
 
@@ -16,16 +18,18 @@ Improve structure and clarity without changing externally observable behavior.
 - [ ] required: Names/modules clarify domain meaning
 - [ ] required: No unintended public contract/signature changes
 - [ ] required: Diff stays reviewable (no unrelated drive-by rewrites)
-- [ ] recommended: Duplication reduced where it improves maintainability
-- [ ] recommended: Complexity hotspots simplified
+- [ ] required: Lint/format still pass after refactor
+- [ ] required: Complexity/duplication reduced without violating layering conventions
+- [ ] required: Error-handling and resource-cleanup paths remain correct
 - [ ] recommended: Dead code from the change removed
 - [ ] recommended: Hot-path refactors include before/after measurement note
+- [ ] recommended: Comments kept only where they add non-obvious intent
 
 ## Outputs
 
 - Refactored diff
-- Green test evidence after refactor
+- Green test + lint/format evidence after refactor
 
 ## Done when
 
-Tests remain green and the change is ready for independent review (`G4` still holds; proceed to review skill).
+Tests remain green, conventions still hold, and the change is ready for independent review (`G4` still holds; proceed to review skill).

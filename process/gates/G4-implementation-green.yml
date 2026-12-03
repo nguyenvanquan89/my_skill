@@ -1,6 +1,6 @@
 id: G4-implementation-green
 stage: implement-green
-description: Implementation makes required tests green without bypassing safety rules.
+description: Implementation makes required tests green and meets coding standards/conventions.
 checks:
   - id: tests-green
     severity: required
@@ -21,6 +21,10 @@ checks:
     severity: required
     type: review
     assert: Diff stays within approved AC/design scope.
+  - id: coding-standards
+    severity: required
+    type: review
+    assert: Code follows process coding standards and repo-local conventions (naming, layering, error handling, no dead/debug code).
   - id: nfr-hooks-present
     severity: required
     type: review
