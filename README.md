@@ -1,13 +1,37 @@
 # my_skill
 
-Language-agnostic software development process framework for coding agents.
+Language-agnostic software development process framework for coding agents, with ready-to-use installs for **Cursor** and **Claude Code**.
 
-The core kit lives in [`process/`](./process/):
+## Layout
 
-- **Standards** — industry-aligned SDLC / NFR / Definition of Done
-- **Rules** — short mandatory constraints
-- **Skills** — stage procedures and checklists (Specify → Release, TDD-oriented)
-- **Gates** — machine/review evidence required to advance
-- **Adapters** — per-language toolchain mappings (JS/TS, Python, Java, Go, C#)
+| Path | Purpose |
+| --- | --- |
+| `process/` | Canonical standards, rules, stage skills, gates, language adapters |
+| `.cursor/` | Cursor project rules + skills |
+| `AGENTS.md` | Cursor/agent entry instructions |
+| `.claude/` | Claude Code rules, skills, subagents |
+| `CLAUDE.md` | Claude Code entry instructions |
+| `install/` | Copy this kit into another repository |
 
-Start at [`process/README.md`](./process/README.md).
+## Quick start in this repo
+
+1. Open the repo in Cursor or Claude Code
+2. Start with `/sdlc-orchestrate`
+3. Choose profile: `greenfield` | `maintain` | `hotfix`
+4. Follow stage skills; advance only when the matching gate is green
+
+## Install into another project
+
+```bash
+./install/install-into-repo.sh /path/to/your-app        # Cursor + Claude + process
+./install/install-into-repo.sh /path/to/your-app --cursor
+./install/install-into-repo.sh /path/to/your-app --claude
+```
+
+Details: [`install/README.md`](./install/README.md)
+
+## Process model
+
+`Standards → Rules → Skills → Gates → Adapters`
+
+See [`process/README.md`](./process/README.md).
