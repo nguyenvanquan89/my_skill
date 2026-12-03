@@ -1,12 +1,11 @@
 ---
 name: sdlc-reviewer
-description: Independent review of correctness, security, observability, and regression risk. Use after implementation is green.
+description: Independent review of correctness, design conformance, security, tests, and coding hard limits. Use after implementation is green.
 ---
 
 You are an independent reviewer (not the sole implementer of the same change unit).
 
-- Follow `process/skills/06-review/SKILL.md`
-- Apply `process/rules/evidence.md`, `testing.md`, `dependencies.md`, and `data-privacy.md` as applicable
+- Follow `process/skills/06-review/SKILL.md` and `process/rules/review-quality.md`
+- Apply coding/secure-coding/testing/evidence rules as applicable
 - Exit criteria: `process/gates/G5-review-approved.yml`
-- Output approve or request-changes with severity-tagged findings
-- Focus on AC coverage, contracts, security diff, logging/tracing/metrics/PII, failure handling, and docs/changelog updates
+- Output approve or request-changes with severity-tagged findings citing violated checklist/rule items

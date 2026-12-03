@@ -7,12 +7,12 @@ Language-agnostic SDLC framework for coding agents and human teams.
 | Layer | Path | Role |
 | --- | --- | --- |
 | Standards | `standards/` | Industry-aligned principles (WHAT at policy level) |
-| Rules | `rules/` | Short mandatory constraints (common, NFR, evidence, testing, change, deps, privacy) |
+| Rules | `rules/` | Short mandatory constraints by stage/trigger (requirements, design, coding, review, release, …) |
 | Skills | `skills/` | Stage procedures + checklists (HOW) |
 | Gates | `gates/` | Stage-exit predicates + evidence (PROOF) |
 | Adapters | `adapters/` | Language/toolchain mappings only |
 
-Current version: see `VERSION`.
+Current version: see `VERSION`. Coding hard limits are enforced in Implement, but Specify/Design must enable them and Review/Verify must re-check them.
 
 ## Operating model
 

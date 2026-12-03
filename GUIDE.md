@@ -135,6 +135,8 @@ Gate chi tiết nằm ở `process/gates/*.yml`.
 2. Không tick checklist khi chưa có evidence (log test, review approve, artifact, CI…) — xem `process/rules/evidence.md`
 3. Mặc định TDD: test đỏ → code xanh → refactor; bug fix phải reproduce fail trước; mỗi AC cần cover **normal / abnormal / edge / error flow / exception** (N/A phải có lý do) — xem `process/rules/testing.md` và `process/skills/03-tdd-red/SKILL.md`
 3b. Coding phải tuân thủ `process/standards/coding-standards.md` + `process/rules/coding-conventions.md` + `process/rules/secure-coding.md` + style/lint local của repo. Bắt buộc: naming (biến/hàm/class), đúng package structure, tách file khi cần, design system (UI), clean/maintainable/extensible, chống SQL/HTML injection & OWASP; **complexity ≤ 12**, **nesting if/for/while ≤ 2**, **cấm query trong vòng lặp (N+1)**; lint/format xanh trước gate G4
+3c. Spec/Design phải “đẩy” ràng buộc chất lượng sớm: AC có ID, security expectations, scale assumptions, anti-N+1 data-access plan, decomposition cho complexity/nesting, map design system — xem `requirements-quality` / `design-quality`
+3d. Review/Verify/Release: design conformance, case-class còn đủ, cấm flaky mới, backup trước migration rủi ro, version/tag, canary cho high-risk, post-release verification có owner
 4. Không commit secret; không log token/PII thô
 5. NFR bắt buộc khi đụng flow liên quan: security, logging, tracing, metrics, timeout/retry/idempotency
 6. Maintain/hotfix trên module dùng chung: bắt buộc impact analysis

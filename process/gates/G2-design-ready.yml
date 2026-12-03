@@ -1,15 +1,27 @@
 id: G2-design-ready
 stage: design
-description: Design is implementable and risk-aware.
+description: Design is implementable, secure, and compatible with coding hard limits.
 checks:
   - id: approach-documented
     severity: required
     type: artifact
     assert: Components, data flow, and touched contracts are documented.
+  - id: package-placement
+    severity: required
+    type: artifact
+    assert: Package/module/layer placement for new code is stated and matches repo structure.
+  - id: decomposition-plan
+    severity: required
+    type: artifact
+    assert: Decomposition plan enables complexity ≤ 12 and nesting ≤ 2.
+  - id: anti-nplusone-plan
+    severity: required
+    type: artifact
+    assert: Data-access plan avoids query-in-loop / N+1 (batch/join/preload/dataloader) or N/A with reason.
   - id: security-mapped
     severity: required
     type: artifact
-    assert: Trust-boundary security controls are mapped.
+    assert: Trust-boundary controls mapped (authn/authz, validation, parameterized queries, output encoding).
   - id: observability-plan
     severity: required
     type: artifact
@@ -18,6 +30,10 @@ checks:
     severity: required
     type: artifact
     assert: Failure modes and handling strategy (timeouts/retries/idempotency as needed) are noted.
+  - id: design-system-map
+    severity: required
+    type: artifact
+    assert: UI mapped to design-system components/tokens when UI in scope; otherwise N/A.
   - id: data-migration-implications
     severity: required
     type: artifact
@@ -34,7 +50,7 @@ checks:
   - id: test-strategy
     severity: required
     type: artifact
-    assert: Test strategy outlines how AC/NFR will be proven.
+    assert: Test strategy covers AC case classes and security-negative paths when security-sensitive.
   - id: adr
     severity: recommended
     type: artifact

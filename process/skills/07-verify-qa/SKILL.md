@@ -2,27 +2,41 @@
 
 ## Goal
 
-Validate the integrated change against functional regression and mandatory NFRs before release.
+Validate the integrated change against functional regression, case-class coverage, mandatory NFRs, and security expectations before release.
 
 ## Inputs
 
 - Approved review
+- Spec NFR thresholds + case-class matrix
 - Test suites and adapter verification commands
-- NFR acceptance thresholds from spec
+- `process/rules/release-safety.md` (pre-release readiness inputs)
 
 ## Checklist
 
+### Functional / regression
+
 - [ ] required: Required automated suites green in CI (unit/integration/contract as applicable)
+- [ ] required: AC case-class matrix still satisfied (or gaps filed as blockers)
 - [ ] required: Regression scope for maintain/hotfix executed
-- [ ] required: Security checks required by adapter/gate policy executed
-- [ ] required: Dependency vulnerability policy checked when deps changed
-- [ ] required: Observability verification for touched happy path + one failure path (log/trace; metrics if specified)
 - [ ] required: No open blocker/critical defects
+- [ ] required: No newly introduced known-flaky tests
+
+### Security / deps / data
+
+- [ ] required: Security checks required by adapter/gate policy executed
+- [ ] required: Dependency vulnerability policy checked when deps changed (or N/A)
+- [ ] required (security-sensitive): Authz deny + injection/XSS negative paths re-verified
 - [ ] required (data/migration changes): Migration dry-run or equivalent safety check recorded
+- [ ] recommended: Backup/snapshot verification before destructive migrations
+
+### NFR / UX
+
+- [ ] required: Observability verification for touched happy path + one failure path (log/trace; metrics if specified)
 - [ ] recommended: Exploratory/UAT evidence for user-facing changes
-- [ ] recommended: Performance smoke against stated budget when relevant
+- [ ] recommended: Performance smoke against stated budget / scale assumptions
 - [ ] recommended: Accessibility smoke for touched UI flows
 - [ ] recommended: Compatibility check for versioned public APIs/clients
+- [ ] recommended: Design-system visual consistency spot-check for UI changes
 
 ## Outputs
 
