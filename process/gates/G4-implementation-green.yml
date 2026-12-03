@@ -1,0 +1,28 @@
+id: G4-implementation-green
+stage: implement-green
+description: Implementation makes required tests green without bypassing safety rules.
+checks:
+  - id: tests-green
+    severity: required
+    type: command_evidence
+    assert: Required test suites pass.
+    adapter_key: test.command
+  - id: lint-clean
+    severity: required
+    type: command_evidence
+    assert: Lint/format checks pass or waived with owner+expiry.
+    adapter_key: lint.command
+  - id: no-secrets
+    severity: required
+    type: command_evidence
+    assert: Secret scanning finds no new secrets.
+    adapter_key: secrets.command
+  - id: scope-respected
+    severity: required
+    type: review
+    assert: Diff stays within approved AC/design scope.
+  - id: nfr-hooks-present
+    severity: required
+    type: review
+    assert: Required authz/validation/log/trace hooks from design are present.
+advance_to: refactor-or-review

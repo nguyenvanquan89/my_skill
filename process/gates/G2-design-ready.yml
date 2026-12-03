@@ -1,0 +1,34 @@
+id: G2-design-ready
+stage: design
+description: Design is implementable and risk-aware.
+checks:
+  - id: approach-documented
+    severity: required
+    type: artifact
+    assert: Components, data flow, and touched contracts are documented.
+  - id: security-mapped
+    severity: required
+    type: artifact
+    assert: Trust-boundary security controls are mapped.
+  - id: observability-plan
+    severity: required
+    type: artifact
+    assert: Logging/tracing plan exists for touched flows.
+  - id: failure-modes
+    severity: required
+    type: artifact
+    assert: Failure modes and handling strategy are noted.
+  - id: compatibility-plan
+    severity: required
+    profiles: [maintain]
+    type: artifact
+    assert: Compatibility and migration strategy are stated.
+  - id: test-strategy
+    severity: required
+    type: artifact
+    assert: Test strategy outlines how AC/NFR will be proven.
+  - id: adr
+    severity: recommended
+    type: artifact
+    assert: ADR exists for non-obvious decisions.
+advance_to: tdd-red

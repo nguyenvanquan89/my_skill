@@ -1,0 +1,26 @@
+id: G3-tests-defined
+stage: tdd-red
+description: Failing automated tests encode acceptance behavior.
+checks:
+  - id: ac-traceability
+    severity: required
+    type: artifact
+    assert: Each acceptance criterion maps to named tests.
+  - id: red-evidence
+    severity: required
+    type: command_evidence
+    assert: Test run is red for the expected reason before implementation.
+    adapter_key: test.command
+  - id: happy-and-error-paths
+    severity: required
+    type: artifact
+    assert: Happy path and critical error/boundary cases are covered.
+  - id: deterministic-tests
+    severity: required
+    type: review
+    assert: Tests are deterministic and environment-stable.
+  - id: nfr-test-sketch
+    severity: recommended
+    type: artifact
+    assert: Authz/log/trace checks are sketched where practical.
+advance_to: implement-green
