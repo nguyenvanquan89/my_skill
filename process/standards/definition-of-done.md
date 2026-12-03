@@ -9,13 +9,17 @@ A change is done only when all required items below are true for the selected pr
 - [ ] Code review approved by an independent reviewer role
 - [ ] No required gate is red
 - [ ] Security checklist for the diff is completed
-- [ ] Logging/tracing expectations for touched flows are met or explicitly waived
-- [ ] Documentation/contracts updated when externally visible behavior changed
+- [ ] Logging/tracing/metrics expectations for touched flows are met or explicitly waived
+- [ ] Documentation/contracts/changelog updated when externally visible behavior changed
+- [ ] No unresolved blocker/critical findings remain
+- [ ] Rollback or disable strategy exists for production-bound changes
+- [ ] Evidence for required checklist items is recorded
 
 ## Maintain profile additions
 
 - [ ] Impact analysis completed for shared modules and dependents
 - [ ] Regression scope identified and executed
+- [ ] Compatibility/migration strategy verified when contracts or data change
 
 ## Hotfix profile exceptions
 

@@ -11,6 +11,7 @@ commands:
   sast.command: "echo 'Configure SAST (e.g. eslint-security/semgrep/codeql) in repo CI'"
   ci.status: "Check required GitHub/GitLab CI jobs for this repo"
   smoke.command: "npm run smoke --if-present"
+  deps.audit.command: "echo 'Configure dependency audit in repo CI'"
 notes:
   - Prefer repo scripts over global tools when available.
   - For monorepos, scope commands to the touched package.

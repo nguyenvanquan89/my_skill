@@ -19,3 +19,5 @@ Aligned with common industry practice (requirements engineering, architecture re
 - Each stage has inputs, checklist, outputs, and a gate
 - Evidence is required; self-declaration without proof is invalid
 - Language/tool details belong in adapters, not in this standard
+- Material AC changes invalidate downstream stage completions until re-gated
+- Secure SDLC, observability, and data protection are first-class—not optional add-ons

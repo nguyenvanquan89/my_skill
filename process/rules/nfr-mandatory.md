@@ -9,3 +9,6 @@ Applies to: all profiles unless a time-boxed waiver exists
 4. Cross-service or critical async paths touched by the change must preserve or add tracing context.
 5. Do not log secrets, tokens, passwords, or raw sensitive PII.
 6. Performance-sensitive paths need a stated budget or measurement note when behavior/load characteristics change.
+7. Critical flows touched by the change need success/error metrics (or an explicit waiver).
+8. Timeouts, retries, and idempotency must match the design for remote/async operations.
+9. UI-facing changes must not regress basic accessibility of the touched interaction without a waiver.

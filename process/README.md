@@ -7,10 +7,12 @@ Language-agnostic SDLC framework for coding agents and human teams.
 | Layer | Path | Role |
 | --- | --- | --- |
 | Standards | `standards/` | Industry-aligned principles (WHAT at policy level) |
-| Rules | `rules/` | Short, always-on mandatory constraints |
+| Rules | `rules/` | Short mandatory constraints (common, NFR, evidence, testing, change, deps, privacy) |
 | Skills | `skills/` | Stage procedures + checklists (HOW) |
 | Gates | `gates/` | Stage-exit predicates + evidence (PROOF) |
 | Adapters | `adapters/` | Language/toolchain mappings only |
+
+Current version: see `VERSION`.
 
 ## Operating model
 

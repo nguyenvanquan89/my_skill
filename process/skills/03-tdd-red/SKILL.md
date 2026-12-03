@@ -10,20 +10,41 @@ Encode acceptance behavior as automated tests that fail for the right reason bef
 - Design/test strategy
 - Language adapter (test runner conventions)
 
+## Case classes (required taxonomy)
+
+For every in-scope behavior/AC, plan and implement tests across these classes (use N/A + reason when a class does not apply):
+
+| Class | Meaning | Examples |
+| --- | --- | --- |
+| **normal** | Happy path, valid input/state | Create success, read success, authorized happy flow |
+| **abnormal** | Unusual but still valid | Optional fields omitted, alternate branch, retryable degraded dependency within SLA |
+| **edge** | Boundaries/limits | Empty string, 0/1/max length, min/max int, last page, DST/timezone boundary |
+| **error flow** | Expected domain/business failure | Validation 400, authz 403, not found 404, conflict 409, invariant violation |
+| **exception** | Unexpected technical failure | Timeout, downstream 500, connection reset, panic/error propagation with safe handling |
+
 ## Checklist
 
 - [ ] required: Tests map 1:1 to acceptance criteria (traceable IDs/names)
-- [ ] required: Happy path covered
-- [ ] required: Important boundary/error cases covered
+- [ ] required: **normal** cases covered for each in-scope AC
+- [ ] required: **edge** cases covered for inputs/limits that matter to the AC
+- [ ] required: **error flow** cases covered for expected domain rejections on critical paths
+- [ ] required: **exception** cases covered when the design specifies failure handling for technical faults (otherwise N/A + reason)
+- [ ] required: **abnormal** cases covered when alternate valid branches exist (otherwise N/A + reason)
+- [ ] required: Case-class coverage matrix recorded (AC × {normal, abnormal, edge, error flow, exception})
 - [ ] required: Tests fail before implementation (red) with expected failure cause
 - [ ] required: Tests are deterministic (no flaky sleeps/network without control)
-- [ ] recommended: NFR-oriented checks sketched (authz deny, log/trace assertions) where practical
-- [ ] recommended: Fixtures are minimal and readable
+- [ ] required: Assertions check observable behavior, not private implementation details
+- [ ] required (bugfix): Failing reproduction exists before the fix
+- [ ] required (security-sensitive): At least one deny/negative authz or validation **error flow** test included
+- [ ] recommended: Contract/integration tests for crossed boundaries
+- [ ] recommended: NFR-oriented checks sketched (log/trace/metric assertions) where practical
+- [ ] recommended: Fixtures are minimal, readable, and free of unsanitized production PII
 
 ## Outputs
 
 - Failing test suite for the change
 - Traceability map: AC → tests
+- Case-class coverage matrix (AC × case class)
 - Evidence of red run (CI/local command output)
 
 ## Done when

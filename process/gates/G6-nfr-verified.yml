@@ -12,10 +12,18 @@ checks:
     type: command_evidence
     assert: SAST/policy scan meets threshold (no required-severity open issues).
     adapter_key: sast.command
+  - id: dependency-policy
+    severity: required
+    type: artifact
+    assert: Dependency vulnerability policy checked when deps changed; otherwise explicit N/A.
   - id: observability-verification
     severity: required
     type: artifact
-    assert: Evidence exists for touched happy path + one failure path logs/traces.
+    assert: Evidence exists for touched happy path + one failure path logs/traces (and metrics if specified).
+  - id: migration-dry-run
+    severity: required
+    type: artifact
+    assert: Migration dry-run or equivalent safety check recorded when data/schema changes; otherwise explicit N/A.
   - id: no-blocker-defects
     severity: required
     type: artifact

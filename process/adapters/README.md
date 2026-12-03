@@ -12,7 +12,7 @@ Each adapter directory should provide `adapter.yml` with keys referenced by gate
 - `sast.command`
 - `ci.status`
 - `smoke.command`
-- optional: `coverage.command`, `format.command`, `build.command`
+- optional: `coverage.command`, `format.command`, `build.command`, `deps.audit.command`
 
 ## Rules
 

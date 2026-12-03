@@ -13,11 +13,27 @@ checks:
   - id: security-diff-review
     severity: required
     type: review
-    assert: Security diff review completed with no open blockers.
+    assert: Security diff review completed with no open blockers (OWASP-oriented, including SQL/HTML/command injection and XSS as applicable).
+  - id: structure-clean-code-review
+    severity: required
+    type: review
+    assert: Naming, package structure, file splitting, clean/maintainable structure, and design-system use reviewed.
+  - id: complexity-nesting-nplusone-review
+    severity: required
+    type: review
+    assert: Cyclomatic complexity ≤ 12, nesting ≤ 2, and no query-in-loop (N+1) verified for new/changed code.
   - id: observability-diff-review
     severity: required
     type: review
-    assert: Logging/tracing/PII handling reviewed for touched flows.
+    assert: Logging/tracing/metrics/PII handling reviewed for touched flows.
+  - id: failure-handling-review
+    severity: required
+    type: review
+    assert: Error handling/timeouts/retries/failure modes reviewed.
+  - id: docs-contracts-review
+    severity: required
+    type: review
+    assert: Docs/changelog/contracts updated or explicitly N/A for externally visible changes.
   - id: approval-recorded
     severity: required
     type: artifact
