@@ -1,6 +1,6 @@
 id: G4-implementation-green
 stage: implement-green
-description: Implementation makes required tests green and meets coding standards/conventions.
+description: Implementation is green, conventional, clean/maintainable, and secure against OWASP/injection risks.
 checks:
   - id: tests-green
     severity: required
@@ -21,10 +21,22 @@ checks:
     severity: required
     type: review
     assert: Diff stays within approved AC/design scope.
-  - id: coding-standards
+  - id: naming-structure
     severity: required
     type: review
-    assert: Code follows process coding standards and repo-local conventions (naming, layering, error handling, no dead/debug code).
+    assert: Naming (vars/functions/classes) and package/module placement follow coding standards and project layout; files split appropriately.
+  - id: clean-maintainable-extensible
+    severity: required
+    type: review
+    assert: Code meets clean/maintainable/extensible baseline (SRP-focused units, explicit deps, no dead/debug code, seams per design).
+  - id: design-system
+    severity: required
+    type: review
+    assert: UI changes use design-system components/tokens when available; otherwise explicit N/A (non-UI).
+  - id: injection-owasp
+    severity: required
+    type: review
+    assert: No SQL/HTML/command injection via unsafe concatenation/raw render; applicable OWASP risks mitigated or N/A with reason.
   - id: nfr-hooks-present
     severity: required
     type: review

@@ -1,5 +1,11 @@
 # Process changelog
 
+## 1.1.3
+
+- Expanded coding standards: naming (vars/functions/classes), package structure, file-splitting rules, clean/maintainable/extensible code, design-system compliance
+- Added `rules/secure-coding.md` for SQL/HTML/command injection and OWASP-oriented controls
+- Implement checklist + gate G4 now require naming/structure, clean code, design system, and injection/OWASP evidence
+
 ## 1.1.2
 
 - Added language-agnostic `standards/coding-standards.md` and `rules/coding-conventions.md`

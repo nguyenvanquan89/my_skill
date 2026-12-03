@@ -4,7 +4,7 @@ This repository provides a language-agnostic SDLC kit under `process/`.
 
 ## Mandatory behavior
 
-1. Follow `process/rules/` — especially `common.md`, `nfr-mandatory.md`, `evidence.md`, and `testing.md` on every change; during coding also follow `coding-conventions.md` and `process/standards/coding-standards.md`.
+1. Follow `process/rules/` — especially `common.md`, `nfr-mandatory.md`, `evidence.md`, and `testing.md` on every change; during coding also follow `coding-conventions.md`, `secure-coding.md`, and `process/standards/coding-standards.md`.
 2. Use profile `greenfield` | `maintain` | `hotfix` explicitly; record risk level.
 3. Work stage-by-stage using `process/skills/` and do not advance while a required check in the matching `process/gates/` file is failing.
 4. Default to TDD: failing tests first (bug fixes reproduce first), then minimal implementation, then refactor.

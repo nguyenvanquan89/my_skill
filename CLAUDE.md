@@ -9,6 +9,7 @@ Use the process framework in `process/` for new features and maintenance work.
 - `process/rules/evidence.md`
 - `process/rules/testing.md`
 - `process/rules/coding-conventions.md` and `process/standards/coding-standards.md` during Implement/Refactor
+- `process/rules/secure-coding.md` when handling untrusted input, queries, or rendering
 - `process/rules/change-management.md` for `maintain`, large changes, or hotfixes on shared/production paths
 - `process/rules/dependencies.md` when adding/upgrading dependencies
 - `process/rules/data-privacy.md` when touching sensitive/PII/customer data

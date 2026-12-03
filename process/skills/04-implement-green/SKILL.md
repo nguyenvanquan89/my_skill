@@ -2,16 +2,17 @@
 
 ## Goal
 
-Write the minimal production code needed to make the failing tests pass without expanding scope, while meeting coding standards and conventions.
+Write the minimal production code needed to make the failing tests pass without expanding scope, while meeting coding standards, structure conventions, clean-code expectations, and secure-coding requirements.
 
 ## Inputs
 
 - Red tests + AC traceability
 - Design artifact
-- Language adapter (build/test/lint/format commands)
+- Language adapter (build/test/lint/format/sast commands)
 - `process/standards/coding-standards.md`
 - `process/rules/coding-conventions.md`
-- Target repo local style/lint config (if present)
+- `process/rules/secure-coding.md`
+- Target repo local style/package/design-system docs (if present)
 
 ## Checklist
 
@@ -22,23 +23,40 @@ Write the minimal production code needed to make the failing tests pass without 
 - [ ] required: Existing required regression tests still pass
 - [ ] required: Behavior matches design contracts (API/events/schema)
 
-### Coding standards & conventions
+### Naming, structure, clean code
 
-- [ ] required: Follows `process/standards/coding-standards.md` and repo-local conventions
-- [ ] required: Naming is domain-clear and consistent with surrounding code
-- [ ] required: Module/layer boundaries from design are respected
+- [ ] required: Variable / function / class (or equivalent) names follow coding standards and project casing
+- [ ] required: Code placed in the correct package/module/folder layer of the project
+- [ ] required: Files split when responsibilities diverge or review/testability suffers; no speculative micro-files
+- [ ] required: Clean-code baseline met (SRP-focused units, explicit dependencies, readable control flow)
+- [ ] required: Code remains maintainable (clear names, localized complexity, no dead/debug code)
+- [ ] required: Extension seams follow design (no hard-wired change that forces edits across unrelated call sites when a seam was planned)
 - [ ] required: Lint/format checks pass (`adapter lint/format`) or waived with owner+expiry
-- [ ] required: No dead code, commented-out blocks, or leftover debug prints
 - [ ] required: No magic business values; use named constants/config where meaningful
 - [ ] required: Error/return handling follows stack + project convention (no silent swallow)
 
+### Design system (UI)
+
+- [ ] required (UI): Uses project design-system components/tokens before inventing new visuals
+- [ ] required (UI): No duplicate one-off primitives that already exist in the design system
+- [ ] recommended (UI): Accessibility of touched interaction preserved
+
+### Secure coding (OWASP / injection)
+
+- [ ] required: No SQL/NoSQL injection risk — parameterized/safe queries only
+- [ ] required: No HTML/XSS injection risk — encode/escape or approved sanitizer only
+- [ ] required: No command/template/LDAP injection via string concatenation of untrusted input
+- [ ] required: Authn/authz enforced on sensitive operations server-side / trusted side
+- [ ] required: Untrusted input validated at trust boundaries
+- [ ] required: Applicable OWASP risks for the touched surface reviewed and mitigated (or N/A + reason)
+- [ ] required: No secrets introduced; sensitive values stay out of source/logs/errors
+- [ ] required (security-sensitive): Negative tests cover deny/injection/validation failure paths
+
 ### Safety & NFRs
 
-- [ ] required: No secrets introduced; sensitive values stay out of source/logs
-- [ ] required: Trust-boundary validation/authorization preserved or added as designed
 - [ ] required: Structured logging/tracing/metrics hooks added where the design requires
 - [ ] required: Timeouts/retries/idempotency match design for remote/async calls
-- [ ] required: Resources are closed/cleaned up (connections, files, handles) on success and failure paths
+- [ ] required: Resources are closed/cleaned up on success and failure paths
 - [ ] required: No production-blocking TODO/FIXME without tracked follow-up
 
 ### Recommended
@@ -47,14 +65,14 @@ Write the minimal production code needed to make the failing tests pass without 
 - [ ] recommended: Public contracts/docs updated in the same change when behavior changes
 - [ ] recommended: Feature flags wired with safe defaults when designed
 - [ ] recommended: New/upgraded dependencies justified and lockfile updated intentionally
-- [ ] recommended: UI changes preserve basic accessibility of the touched interaction
-- [ ] recommended: Complex logic extracted for readability/testability without changing behavior intent
+- [ ] recommended: SAST/adapter security scan clean for touched areas
 
 ## Outputs
 
 - Implementation diff
 - Green test evidence
 - Lint/format evidence
+- Secure-coding notes (mitigations or N/A reasons)
 - Notes on residual risks / follow-ups
 
 ## Done when

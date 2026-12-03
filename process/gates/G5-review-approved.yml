@@ -13,7 +13,11 @@ checks:
   - id: security-diff-review
     severity: required
     type: review
-    assert: Security diff review completed with no open blockers.
+    assert: Security diff review completed with no open blockers (OWASP-oriented, including SQL/HTML/command injection and XSS as applicable).
+  - id: structure-clean-code-review
+    severity: required
+    type: review
+    assert: Naming, package structure, file splitting, clean/maintainable structure, and design-system use reviewed.
   - id: observability-diff-review
     severity: required
     type: review

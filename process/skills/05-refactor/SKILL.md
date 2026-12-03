@@ -20,6 +20,8 @@ Improve structure and clarity without changing externally observable behavior, w
 - [ ] required: Diff stays reviewable (no unrelated drive-by rewrites)
 - [ ] required: Lint/format still pass after refactor
 - [ ] required: Complexity/duplication reduced without violating layering conventions
+- [ ] required: Package/file placement still correct after moves/splits
+- [ ] required: Secure-coding posture preserved (no new injection/XSS/raw-query risks)
 - [ ] required: Error-handling and resource-cleanup paths remain correct
 - [ ] recommended: Dead code from the change removed
 - [ ] recommended: Hot-path refactors include before/after measurement note

@@ -11,6 +11,7 @@ Follow these process rules on every change:
 - `process/rules/evidence.md`
 - `process/rules/testing.md`
 - `process/rules/coding-conventions.md` during Implement/Refactor (with `process/standards/coding-standards.md`)
+- `process/rules/secure-coding.md` when handling untrusted input, queries, or rendering
 - `process/rules/change-management.md` when maintain/hotfix/shared
 - `process/rules/dependencies.md` when adding/upgrading dependencies
 - `process/rules/data-privacy.md` when touching sensitive/PII/customer data

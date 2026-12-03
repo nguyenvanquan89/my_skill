@@ -17,7 +17,7 @@ Coordinate the SDLC stages, enforce rules, select profile/adapters, and open the
 - [ ] required: Risk level noted (`low` | `medium` | `high`) with brief rationale
 - [ ] required: Languages detected; matching adapters loaded
 - [ ] required: Common + NFR + evidence + testing rules loaded
-- [ ] required: Coding-conventions rule + coding-standards loaded before Implement/Refactor
+- [ ] required: Coding-conventions + coding-standards (+ secure-coding when input/query/render touched) loaded before Implement/Refactor
 - [ ] required: Change-management / dependencies / data-privacy rules loaded when triggered
 - [ ] required: Artifact location for this change recorded (issue/PR/`docs/changes/<id>/`)
 - [ ] required: Current stage skill identified

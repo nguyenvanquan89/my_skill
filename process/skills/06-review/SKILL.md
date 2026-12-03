@@ -14,12 +14,12 @@ Independently assess correctness, risk, security, and observability of the chang
 - [ ] required: Reviewer is not the sole implementer for the same change unit
 - [ ] required: AC coverage verified against tests and code
 - [ ] required: Contract/compatibility risks checked
-- [ ] required: Security review of the diff (authn/authz, validation, secrets, injection, unsafe deserialization, SSRF/path traversal as applicable)
+- [ ] required: Security review of the diff against OWASP-oriented risks (SQL/HTML/command injection, XSS, authn/authz, validation, secrets, SSRF, unsafe deserialization as applicable)
 - [ ] required: Logging/tracing/metrics/PII redaction checked for touched flows
 - [ ] required: Error handling, timeouts, retries, and failure modes checked
 - [ ] required: Missing/weak tests for changed paths flagged or confirmed absent
 - [ ] required: Case-class coverage reviewed (normal/abnormal/edge/error flow/exception, with N/A reasons)
-- [ ] required: Coding standards/conventions reviewed (naming, layering, error handling, dead/debug code, lint)
+- [ ] required: Coding standards/conventions reviewed (naming of vars/functions/classes, package structure, file splitting, clean/maintainable/extensible structure, design system, lint)
 - [ ] required: Docs/changelog/contract updates checked when externally visible behavior changed
 - [ ] recommended: Performance/concurrency/regression risk noted
 - [ ] recommended: Dependency/license/vulnerability review for new or upgraded packages
