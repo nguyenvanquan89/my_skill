@@ -13,6 +13,10 @@ Language-agnostic software development process framework for coding agents, with
 | `CLAUDE.md` | Claude Code entry instructions |
 | `install/` | Copy this kit into another repository |
 
+## Guide
+
+Hướng dẫn cài đặt, zip/share cho team, và cách dùng hàng ngày: [`GUIDE.md`](./GUIDE.md)
+
 ## Quick start in this repo
 
 1. Open the repo in Cursor or Claude Code
@@ -20,15 +24,19 @@ Language-agnostic software development process framework for coding agents, with
 3. Choose profile: `greenfield` | `maintain` | `hotfix`
 4. Follow stage skills; advance only when the matching gate is green
 
-## Install into another project
+## Install / share
 
 ```bash
+# Install into another project
 ./install/install-into-repo.sh /path/to/your-app        # Cursor + Claude + process
 ./install/install-into-repo.sh /path/to/your-app --cursor
 ./install/install-into-repo.sh /path/to/your-app --claude
+
+# Zip to share with teammates
+zip -r sdlc-kit.zip process .cursor .claude AGENTS.md CLAUDE.md install README.md GUIDE.md
 ```
 
-Details: [`install/README.md`](./install/README.md)
+Details: [`GUIDE.md`](./GUIDE.md) · [`install/README.md`](./install/README.md)
 
 ## Process model
 
